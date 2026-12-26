@@ -56,6 +56,7 @@ article,nav a{box-shadow:0 4px 14px rgb(20 33 61/.1);transition:transform .2s,bo
 nav a:hover{box-shadow:0 10px 24px rgb(47 72 184/.35)}
 .pick{outline:4px solid var(--blue)}
 @media(prefers-reduced-motion:reduce){article,nav a{transition:none}}
+@media(min-width:620px){nav a{width:120px;height:120px;left:210px;top:210px;font-size:.9rem;transform:rotate(calc(var(--i)*360deg/var(--n))) translateY(-210px) rotate(calc(var(--i)*-360deg/var(--n)))}}
 </style>
 </head>
 <body>
@@ -95,6 +96,37 @@ nav a:hover{box-shadow:0 10px 24px rgb(47 72 184/.35)}
 <article><h3>Sliders</h3><p>Type an unknown constant, such as <code>y=2x+k</code>, add the slider, and drag until the graph does what the question asks.</p></article>
 <article><h3>Regression</h3><p>Put points in a table, then type <code>y_1~mx_1+b</code>. Desmos finds the constants. Change the model for quadratics or exponentials.</p></article>
 <article><h3>Statistics</h3><p><code>mean([4,8,15])</code> and <code>median([4,8,15])</code> answer data questions instantly.</p></article>
+<article><h3>Solve one-variable equations</h3><p>Type the equation as it is. A vertical line shows the answer.</p><p><code>3x+5=20</code></p></article>
+<article><h3>Function values</h3><p>Define a function, then ask for any value.</p><p><code>f(x)=x^2-4x, then f(6)</code></p></article>
+<article><h3>Inequalities</h3><p>Desmos shades the solutions. Where two shadings overlap solves a system.</p><p><code>y&gt;2x+1</code></p></article>
+<article><h3>Restrictions</h3><p>Show only part of a graph with curly braces.</p><p><code>y=x^2{x&gt;0}</code></p></article>
+<article><h3>Exponential regression</h3><p>Put the points in a table, then fit growth or decay.</p><p><code>y_1~ab^{x_1}</code></p></article>
+<article><h3>Spread of data</h3><p>Compare standard deviations or find totals.</p><p><code>stdev([2,4,9]), total([2,4,9])</code></p></article>
+<article><h3>Percents</h3><p>Type the percent sign to get “% of”.</p><p><code>15% of 80</code></p></article>
+<article><h3>Trigonometry</h3><p>Open the wrench menu and pick degrees or radians first.</p><p><code>sin(30)</code></p></article>
+</div>
+
+<h2>Lessons with examples</h2>
+<article><h3>Linear equations</h3><p>Undo operations until x is alone, doing the same to both sides.</p><p><b>Example:</b> 3(x − 4) = 2x + 5</p><ol><li>3x − 12 = 2x + 5</li><li>x = 17</li></ol><p><b>Watch out:</b> Multiply the 3 into both terms.</p></article>
+<article><h3>Linear models</h3><p>In y = mx + b, m is the change per unit and b is the starting value.</p><p><b>Example:</b> A taxi costs $3 plus $2 per km. How far for $15?</p><ol><li>15 = 2x + 3</li><li>x = 6 km</li></ol><p><b>Watch out:</b> Do not swap the fee and the rate.</p></article>
+<article><h3>Inequalities</h3><p>Solve like an equation, but flip the sign when multiplying or dividing by a negative.</p><p><b>Example:</b> −2x + 3 > 11</p><ol><li>−2x > 8</li><li>x &lt; −4</li></ol><p><b>Watch out:</b> Forgetting to flip.</p></article>
+<article><h3>Systems</h3><p>Find the pair that makes both equations true. Adding can remove a variable.</p><p><b>Example:</b> 2x + y = 11 and x − y = 1</p><ol><li>Add: 3x = 12, so x = 4</li><li>Then y = 3</li></ol><p><b>Watch out:</b> Check which variable is asked for.</p></article>
+<article><h3>Quadratics</h3><p>Set the expression to zero, then factor or use the formula.</p><p><b>Example:</b> x² − 7x + 12 = 0</p><ol><li>(x − 3)(x − 4) = 0</li><li>x = 3 or x = 4</li></ol><p><b>Watch out:</b> Losing one of the two solutions.</p></article>
+<article><h3>Percents</h3><p>Turn each change into a multiplier.</p><p><b>Example:</b> $80 rises 25%, then falls 20%.</p><ol><li>80 × 1.25 = 100</li><li>100 × 0.80 = $80</li></ol><p><b>Watch out:</b> Adding the percents together.</p></article>
+<article><h3>Exponential growth</h3><p>The amount is multiplied by the same factor in each period.</p><p><b>Example:</b> 500 doubles every 3 years. How much after 12 years?</p><ol><li>12 ÷ 3 = 4 doublings</li><li>500 × 2⁴ = 8000</li></ol><p><b>Watch out:</b> Using 12 as the exponent.</p></article>
+<article><h3>Mean and median</h3><p>The mean uses every value; the median is the middle one in order.</p><p><b>Example:</b> Data: 2, 3, 3, 4, 18</p><ol><li>mean = 30 ÷ 5 = 6</li><li>median = 3</li></ol><p><b>Watch out:</b> An outlier pulls the mean much more than the median.</p></article>
+<article><h3>Right triangles</h3><p>Use a² + b² = c² for sides, then ratios for trigonometry.</p><p><b>Example:</b> Legs are 6 and 8. Find sine of the angle opposite 6.</p><ol><li>hypotenuse = √(36 + 64) = 10</li><li>sine = 6/10 = 0.6</li></ol><p><b>Watch out:</b> Using a leg as the hypotenuse.</p></article>
+<article><h3>Circle equations</h3><p>Complete the square to see the center and radius.</p><p><b>Example:</b> x² + y² − 6x = 16</p><ol><li>(x − 3)² + y² = 25</li><li>center (3, 0), radius 5</li></ol><p><b>Watch out:</b> 25 is r², not r.</p></article>
+<h2>SAT formulas</h2>
+<p>The test gives a reference sheet with some geometry facts. Learn the rest.</p>
+<div class="grid">
+<article><h3>Lines</h3><ul><li><b>slope m = (y₂−y₁)/(x₂−x₁)</b><br>Example: (1, 2) and (3, 8): m = 6/2 = 3</li><li><b>y = mx + b</b><br>Example: m = 2, b = 5, x = 3: y = 11</li><li><b>y − y₁ = m(x − x₁)</b><br>Example: slope 4 through (1, 2): y − 2 = 4(x − 1)</li><li><b>Ax + By = C has slope −A/B</b><br>Example: 3x + 4y = 12: slope −3/4</li><li><b>parallel: same slope; perpendicular: m₁m₂ = −1</b><br>Example: to y = 2x + 1: parallel slope 2, perpendicular −1/2</li><li><b>midpoint ((x₁+x₂)/2, (y₁+y₂)/2)</b><br>Example: (2, 4) and (6, 10): (4, 7)</li><li><b>distance √((x₂−x₁)² + (y₂−y₁)²)</b><br>Example: (0, 0) to (3, 4): 5</li></ul></article>
+<article><h3>Quadratics</h3><ul><li><b>x = (−b ± √(b²−4ac))/2a</b><br>Example: x² − 5x + 6 = 0: x = (5 ± 1)/2, so 3 or 2</li><li><b>b²−4ac: positive 2, zero 1, negative 0 real solutions</b><br>Example: x² + 2x + 5: 4 − 20 = −16, no real solutions</li><li><b>vertex x = −b/2a</b><br>Example: y = x² − 8x + 1: x = 4</li><li><b>y = a(x−h)² + k has vertex (h, k)</b><br>Example: y = (x − 2)² + 7: vertex (2, 7)</li><li><b>sum of roots −b/a, product c/a</b><br>Example: x² − 5x + 6: sum 5, product 6</li><li><b>a²−b² = (a−b)(a+b)</b><br>Example: x² − 49 = (x − 7)(x + 7)</li><li><b>(a±b)² = a² ± 2ab + b²</b><br>Example: (x + 3)² = x² + 6x + 9</li></ul></article>
+<article><h3>Exponents and growth</h3><ul><li><b>xᵃ·xᵇ = xᵃ⁺ᵇ and xᵃ/xᵇ = xᵃ⁻ᵇ</b><br>Example: x²·x³ = x⁵, x⁷/x⁴ = x³</li><li><b>(xᵃ)ᵇ = xᵃᵇ and x⁻ᵃ = 1/xᵃ</b><br>Example: (x²)³ = x⁶, 2⁻³ = 1/8</li><li><b>x^(a/b) = the b-th root of xᵃ</b><br>Example: 8^(2/3) = 2² = 4</li><li><b>y = a(1 ± r)ᵗ</b><br>Example: $200 up 10% for 2 years: 200 × 1.1² = $242</li><li><b>compound interest A = P(1 + r/n)ⁿᵗ</b><br>Example: $1000 at 4%, quarterly, 1 year: 1000 × 1.01⁴ ≈ $1040.60</li></ul></article>
+<article><h3>Data and rates</h3><ul><li><b>percent change = (new−old)/old × 100</b><br>Example: 40 to 50: 10/40 = 25%</li><li><b>mean = sum/count</b><br>Example: 4, 6, 11: 21/3 = 7</li><li><b>probability = wanted outcomes/all outcomes</b><br>Example: 2 red out of 10: 1/5</li><li><b>distance = rate × time</b><br>Example: 60 km/h for 3 h: 180 km</li><li><b>range of estimate = estimate ± margin of error</b><br>Example: 45 ± 3: from 42 to 48</li></ul></article>
+<article><h3>Area and volume</h3><ul><li><b>rectangle A = lw</b><br>Example: 5 by 3: 15</li><li><b>triangle A = ½bh</b><br>Example: b = 10, h = 4: 20</li><li><b>circle A = πr², C = 2πr</b><br>Example: r = 3: A = 9π, C = 6π</li><li><b>box V = lwh</b><br>Example: 2 × 3 × 4 = 24</li><li><b>cylinder V = πr²h</b><br>Example: r = 2, h = 5: 20π</li><li><b>cone V = ⅓πr²h</b><br>Example: r = 3, h = 4: 12π</li><li><b>sphere V = ⁴⁄₃πr³</b><br>Example: r = 3: 36π</li><li><b>pyramid V = ⅓lwh</b><br>Example: 3 by 4 base, h = 6: 24</li></ul></article>
+<article><h3>Angles, triangles and trigonometry</h3><ul><li><b>triangle angles add to 180°</b><br>Example: 40° and 60°: third is 80°</li><li><b>polygon angles add to (n−2)·180°</b><br>Example: hexagon: 4 × 180° = 720°</li><li><b>a² + b² = c²</b><br>Example: legs 5 and 12: c = 13</li><li><b>45-45-90 sides: s, s, s√2</b><br>Example: s = 4: hypotenuse 4√2</li><li><b>30-60-90 sides: x, x√3, 2x</b><br>Example: x = 5: sides 5, 5√3, 10</li><li><b>sin = opp/hyp, cos = adj/hyp, tan = opp/adj</b><br>Example: 3-4-5, angle opposite 3: sin 3/5, cos 4/5, tan 3/4</li><li><b>sin x° = cos(90−x)°</b><br>Example: sin 30° = cos 60°</li><li><b>similar shapes, scale k: area k², volume k³</b><br>Example: k = 3: area × 9, volume × 27</li></ul></article>
+<article><h3>Circles</h3><ul><li><b>(x−h)² + (y−k)² = r²</b><br>Example: (x − 1)² + (y + 2)² = 16: center (1, −2), r = 4</li><li><b>180° = π radians</b><br>Example: 90° = π/2</li><li><b>arc length = (θ/360)·2πr</b><br>Example: θ = 90°, r = 4: 2π</li><li><b>sector area = (θ/360)·πr²</b><br>Example: θ = 90°, r = 4: 4π</li></ul></article>
 </div>
 
 <h2>Every question type</h2>
@@ -134,7 +166,7 @@ nav a:hover{box-shadow:0 10px 24px rgb(47 72 184/.35)}
 <article id="admin" hidden><h3>Add a question (only you see this)</h3>
 <label>Question <textarea id="vq" rows="3" style="width:100%;font:inherit"></textarea></label>
 <label>Answer <input id="va" style="width:100%"></label>
-<label>YouTube link <input id="vu" type="url" style="width:100%"></label>
+<label>Video link (YouTube, Google Drive or other) <input id="vu" type="url" style="width:100%"></label>
 <p><button id="add">Post question</button> <span id="vmsg" role="status"></span></p></article>
 <div id="vlist"></div>
 
@@ -290,6 +322,13 @@ el('save').onclick=()=>F.setDoc(ref(),{name:el('nm').value,photo}).then(()=>el('
 
 // Change this to the Google email you sign in with
 const OWNER='shokirovasadbek965@gmail.com';
+const driveId=u=>(u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/)||[])[1];
+const videoNode=v=>{
+ const d=driveId(v),yt=/^[\w-]{11}$/.test(v);
+ if(!d&&!yt)return make('a',{href:/^https:\/\//.test(v)?v:'#',textContent:'Open the video',target:'_blank',rel:'noopener'});
+ const f=make('iframe',{src:yt?'https://www.youtube-nocookie.com/embed/'+v:'https://drive.google.com/file/d/'+d+'/preview',title:'Desmos solution video',allowFullscreen:true,loading:'lazy'});
+ f.style.cssText='width:100%;aspect-ratio:16/9;border:0';return f;
+};
 const questions=()=>F.collection(db,'questions');
 const make=(tag,props)=>Object.assign(document.createElement(tag),props);
 const ytId=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
@@ -302,8 +341,7 @@ async function loadVideos(owner){
   snap.forEach(doc=>{
    const {text,video,answer}=doc.data(),card=make('article',{});
    const q=make('p',{textContent:text});q.style.whiteSpace='pre-wrap';
-   const d=make('details',{}),f=make('iframe',{src:'https://www.youtube-nocookie.com/embed/'+video,title:'Desmos solution video',allowFullscreen:true,loading:'lazy'});
-   f.style.cssText='width:100%;aspect-ratio:16/9;border:0';
+   const d=make('details',{}),f=videoNode(video);
    d.append(make('summary',{textContent:'Show answer and solution'}),make('p',{textContent:answer?'Answer: '+answer:''}),f);card.append(q,d);
    if(owner)card.append(make('button',{textContent:'Delete',onclick:async()=>{
      try{await F.deleteDoc(doc.ref);loadVideos(owner)}catch(e){el('vmsg').textContent='Delete failed.'}}}));
@@ -317,8 +355,8 @@ A.onAuthStateChanged(auth,u=>{
  el('admin').hidden=!owner;loadVideos(owner);
 });
 el('add').onclick=async()=>{
- const text=el('vq').value.trim(),video=ytId(el('vu').value),answer=el('va').value.trim();
- if(!text||!answer||!video){el('vmsg').textContent='Add a question, an answer and a valid YouTube link.';return}
+ const text=el('vq').value.trim(),link=el('vu').value.trim(),video=ytId(link)||(/^https:\/\/\S+$/.test(link)?link:''),answer=el('va').value.trim();
+ if(!text||!answer||!video){el('vmsg').textContent='Add a question, an answer and a link that starts with https://';return}
  try{await F.addDoc(questions(),{text,answer,video,created:F.serverTimestamp()});el('vq').value=el('va').value=el('vu').value='';el('vmsg').textContent='Posted.';loadVideos(true)}
  catch(e){el('vmsg').textContent='Post failed. Check your database rules.'}
 };
