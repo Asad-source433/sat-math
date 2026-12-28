@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Graph It: SAT math with Desmos</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Graph pad: green computation paper, dark ink, blue pen, red pencil */
+:root{color-scheme:light;--bg:#d9f8f3;--paper:#ffffff;--ink:#231942;--grid:#d5efeb;--rule:#9ed8d0;--blue:#6a2fd0;--red:#c2255c;--mark:#ffc2dc;--on:#fff;--sky:#d9c6ff;--mint:#8eeadd;--peach:#ffb8ae;--lilac:#ffc9e5;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171b22;--paper:#1f2530;--ink:#d9dee7;--grid:#2c3441;--rule:#3a4454;--blue:#9db4f0;--red:#f0a58f;--mark:#54491f;--on:#171b22;--sky:#23374a;--mint:#223c30;--peach:#46332a;--lilac:#342f4a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171b22;--paper:#1f2530;--ink:#d9dee7;--grid:#2c3441;--rule:#3a4454;--blue:#9db4f0;--red:#f0a58f;--mark:#54491f;--on:#171b22;--sky:#23374a;--mint:#223c30;--peach:#46332a;--lilac:#342f4a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+body::before{content:"SAT Math Practice";display:block;padding:12px 20px;font-weight:700;background:var(--paper);border-bottom:2px solid var(--ink)}
+main{max-width:820px;margin:24px auto 48px;padding:8px clamp(16px,5vw,48px) 48px;background:var(--paper);border:1px solid var(--rule)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;letter-spacing:-.02em;margin:36px 0 16px}
+h2{font-size:2rem;margin:40px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{font-size:1.3rem;margin:16px 0 8px}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{display:inline-block;margin-top:20px;font-weight:700}
+article{padding:4px 0 16px;border-bottom:1px solid var(--rule);margin:0 0 16px;overflow-wrap:break-word}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 28px}
+.grid.one{grid-template-columns:1fr}
+.pick{background:var(--mark)}
+svg{width:100%;height:auto;max-height:240px;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;border:1px solid var(--rule)}
+svg.plot{display:block;max-width:340px;margin:12px auto}
+svg.pic{display:block;max-width:300px;margin:12px auto}
+canvas{display:block;width:100%;max-width:520px;margin:auto;background:var(--paper);border:2px solid var(--ink)}
+code{color:var(--blue);background:var(--bg);padding:2px 6px;overflow-wrap:anywhere}
+input,button,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:8px 14px;max-width:100%}
+input[type=checkbox],input[type=range]{padding:0;accent-color:var(--blue)}
+button{cursor:pointer;font-weight:700;background:var(--blue);border-color:var(--blue);color:var(--on)}
+button:hover{filter:brightness(1.12)}
+label{display:block;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--red);padding:6px 0}
+details p{border-left:3px solid var(--red);padding-left:12px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:28px 0;border:2px solid var(--ink)}
+.dash div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;outline:1px solid var(--rule)}
+.dash b{font:700 2.6rem/1 "Familjen Grotesk",sans-serif;color:var(--blue)}
+progress{width:100%;accent-color:var(--blue)}
+/* Home menu: a ruled table of contents */
+main>nav h3{margin:32px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink);font-size:1.5rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));column-gap:28px}
+.row a{display:block;padding:14px 8px;border-bottom:1px solid var(--rule);color:var(--ink);font-weight:700;text-decoration:none}
+.row a:hover,.row a:focus-visible{background:var(--mark)}
+.ds h3{display:flex;align-items:baseline;gap:12px}
+.ds h3 span{color:var(--red);font-size:1.6rem;min-width:1.4em}
+.ds .type,.fm .big{background:var(--bg);padding:10px 14px}
+.fm .big{font-weight:700;font-size:1.25rem;text-align:center;border:1px dashed var(--rule);overflow-wrap:anywhere}
+.fm h4{font-size:1.15rem;margin:8px 0}
+.easy,.hard{border-left:4px solid var(--blue);padding:4px 14px}
+.hard{border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+.chips button[aria-pressed=true]{background:var(--mark);border-color:var(--ink)}
+#gate h1{margin-top:12vh}
+@media(max-width:600px){main{margin:0;border:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Soft color, easy reading */
+body{background:var(--bg);font-size:18px;line-height:1.7}
+body::before{background:var(--lilac);border:0}
+main{border:0;border-radius:20px}
+h1,h2,h3,h4{letter-spacing:0}
+h2{border-bottom:6px solid var(--sky)}
+p,li{max-width:68ch}
+article{background:var(--paper);border:1px solid var(--rule);border-left:6px solid var(--sky);border-radius:14px;padding:8px 18px 16px}
+article:nth-of-type(4n+2){border-left-color:var(--mint)}
+article:nth-of-type(4n+3){border-left-color:var(--peach)}
+article:nth-of-type(4n){border-left-color:var(--lilac)}
+article.pick{background:var(--mark)}
+.dash{border:0;gap:12px}
+.dash div{outline:0;border-radius:16px;background:var(--sky)}
+.dash div:nth-child(2){background:var(--mint)}
+.dash div:nth-child(3){background:var(--peach)}
+main>nav h3{border:0}
+.row{gap:12px}
+.row a{display:flex;align-items:center;min-height:76px;padding:14px 18px;border:0;border-radius:16px;background:var(--sky)}
+.row:nth-of-type(2) a{background:var(--mint)}
+.row:nth-of-type(3) a{background:var(--peach)}
+.row a:hover,.row a:focus-visible{background:var(--mark)}
+input,button,select,textarea{border-radius:10px;min-height:44px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}
+.back{background:var(--lilac);color:var(--ink);text-decoration:none;border-radius:99px;padding:8px 20px}
+.ds .type,.fm .big{background:var(--lilac);border:0;border-radius:12px}
+.easy{background:var(--mint);border-color:#3f8a5c;border-radius:10px}
+.hard{background:var(--peach);border-color:#c2703f;border-radius:10px}
+details p{border-radius:4px}
+svg,canvas{border-radius:14px}
+@media(max-width:600px){main{border-radius:0}}
+
+/* Brighter */
+body::before{background:#2250e6;color:#fff}
+h1{color:var(--blue)}
+h2{border-bottom-color:#ff5fa2}
+main>nav h3{color:var(--blue)}
+article{border-width:2px 2px 2px 8px}
+article:nth-of-type(4n+1){border-left-color:#1fa8ff}
+article:nth-of-type(4n+2){border-left-color:#19c455}
+article:nth-of-type(4n+3){border-left-color:#ff7a2f}
+article:nth-of-type(4n){border-left-color:#9b5cff}
+
+body::before{background:#6a2fd0}
+h2{border-bottom-color:#ff6f61}
+article:nth-of-type(4n+1){border-left-color:#8b5cf6}
+article:nth-of-type(4n+2){border-left-color:#0fb5a2}
+article:nth-of-type(4n+3){border-left-color:#ff6f61}
+article:nth-of-type(4n){border-left-color:#e83e9c}
+
+.ls{padding:12px 20px 20px;margin-bottom:28px}
+.ls h3{font-size:1.6rem;color:var(--blue);margin-top:8px}
+.ls span{display:block;font-weight:700}
+.ls .ask{background:var(--sky);border-radius:12px;padding:12px 16px;font-size:1.15rem}
+.ls ol{list-style:none;padding:0;counter-reset:s}
+.ls li{counter-increment:s;position:relative;padding-left:48px;margin:16px 0}
+.ls li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:700}
+.ls li b{display:block;font-size:1.25rem}
+.ls .ans{background:var(--mint);border-radius:12px;padding:12px 16px}
+.ls .oops{border:2px dashed var(--red);border-radius:12px;padding:10px 16px}
+
+.tag{display:inline-block;font:700 .8rem/1.6 system-ui,sans-serif;border-radius:99px;padding:1px 12px;margin-right:8px;color:var(--ink)}
+.tag.mint{background:var(--mint)}.tag.sky{background:var(--sky)}.tag.peach{background:var(--peach)}
+.ls .ask .tag{background:var(--paper);margin-left:6px}
+.ls .try .tag{display:inline-block}
+.ls h4{font-size:1.25rem;margin:24px 0 0}
+.try{border-top:1px solid var(--rule);padding:4px 0}
+
+.reply{display:flex;gap:8px;flex-wrap:wrap}
+.reply input{flex:1 1 180px;min-width:0;border:2px solid var(--rule)}
+.right,.wrong{font-weight:700;margin:6px 0}
+.right{color:var(--ink);background:var(--mint);border-radius:8px;padding:4px 12px}
+.wrong{color:var(--red)}
+.ls li em{display:block;font-style:normal;font-weight:700;font-size:1.15rem}
+.try summary{display:none}
+.try .help{margin:0 0 8px}
+
+/* Vivid look with icons */
+body{background:linear-gradient(160deg,var(--sky),var(--lilac) 45%,var(--peach)) fixed}
+body::before{content:"🚀 SAT Math Practice";background:linear-gradient(90deg,#5b21d6,#c0267e,#c2410c);color:#fff;font-size:1.2rem;text-align:center}
+main{box-shadow:0 12px 40px rgb(60 20 120/.18)}
+main>h1,#gate h1{background:linear-gradient(120deg,#5b21d6,#c0267e 60%,#c2410c);color:#fff;border-radius:24px;padding:32px 24px;text-align:center;font-size:clamp(2.2rem,8vw,3.6rem)}
+h2{border:0;background:linear-gradient(90deg,var(--sky),var(--lilac));border-radius:16px;padding:12px 18px}
+.dash div{align-items:center;text-align:center;border:2px solid var(--rule)}
+.dash div::before{content:"📅";font-size:2.2rem;line-height:1}
+.dash div:nth-child(2)::before{content:"🏆"}
+.dash div:nth-child(3)::before{content:"🎲"}
+.dash div:nth-child(4){background:var(--lilac)}.dash div:nth-child(4)::before{content:"👥"}
+.dash div:nth-child(5){background:var(--sky)}.dash div:nth-child(5)::before{content:"🌍"}
+main>nav h3{text-align:center;margin-bottom:14px}
+.row{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.row a,.row:nth-of-type(n) a{flex-direction:column;justify-content:center;gap:8px;text-align:center;min-height:130px;color:#fff;border-radius:22px;background:linear-gradient(145deg,#4f46e5,#7e22ce);box-shadow:0 6px 0 rgb(30 10 80/.25);transition:transform .15s}
+.row:nth-of-type(2) a{background:linear-gradient(145deg,#0369a1,#0f766e)}
+.row:nth-of-type(3) a{background:linear-gradient(145deg,#be185d,#c2410c)}
+.row a::before{content:attr(data-icon);font-size:2.6rem;line-height:1}
+.row a:hover,.row a:focus-visible{transform:translateY(-4px)}
+button{border-radius:99px}
+.back{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;background:#5b21d6;color:#fff;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+@media(prefers-reduced-motion:reduce){.row a{transition:none}}
+
+/* Lively SAT formulas */
+.chips{justify-content:center}
+.chips button{font-size:1.05rem;padding:10px 18px;border:3px solid var(--c);background:var(--paper)}
+.chips button::before{content:attr(data-icon) " "}
+.chips button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chips button:nth-child(6n+1),#fx .fm:nth-of-type(6n+1){--c:#5b21d6}
+.chips button:nth-child(6n+2),#fx .fm:nth-of-type(6n+2){--c:#be185d}
+.chips button:nth-child(6n+3),#fx .fm:nth-of-type(6n+3){--c:#0f766e}
+.chips button:nth-child(6n+4),#fx .fm:nth-of-type(6n+4){--c:#c2410c}
+.chips button:nth-child(6n+5),#fx .fm:nth-of-type(6n+5){--c:#0369a1}
+.chips button:nth-child(6n),#fx .fm:nth-of-type(6n){--c:#15803d}
+#fx .topic>h3{text-align:center;font-size:2rem;color:var(--blue)}
+#fx .fm{border:3px solid var(--c);border-radius:24px;padding:0 20px 18px;overflow:hidden;margin-bottom:28px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+#fx .fm h4{background:var(--c);color:#fff;margin:0 -20px 16px;padding:14px 20px;font-size:1.3rem}
+#fx .fm h4::before{content:"⭐ "}
+#fx .fm .big{background:linear-gradient(120deg,var(--sky),var(--lilac),var(--peach));border:3px dashed var(--c);border-radius:18px;font-size:1.5rem;padding:20px 12px}
+#fx svg.pic{border:3px solid var(--c);border-radius:18px}
+#fx .fm ol{padding-left:24px}
+#fx .fm li::marker{color:var(--c);font-weight:700}
+#fx .fm .easy,#fx .fm .hard{border:0;border-radius:16px;padding:12px 16px;margin:14px 0}
+#fx .fm .easy>p:first-child::before{content:"🟢 "}
+#fx .fm .hard>p:first-child::before{content:"🔥 "}
+#clock{font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--blue)}
+.dl{display:inline-block;margin:8px 0;padding:10px 20px;border-radius:99px;background:var(--blue);color:var(--on);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<p id="wait" role="status" style="text-align:center;margin-top:30vh">Loading your account…</p>
+<script>setTimeout(()=>{const w=document.getElementById('wait');if(!w.hidden)w.textContent='Could not load your account. Check your connection and refresh.'},10000)</script>
+<section id="gate" hidden style="max-width:720px;margin:auto;padding:32px 18px">
+<h1>Sign in to study</h1>
+<p><button id="gg">Continue with Google</button> <button id="ap">Continue with Apple</button></p>
+<p id="err" role="alert"></p>
+</section>
+<main hidden>
+<article><h3>Your profile</h3>
+<img id="pic" alt="Your profile picture" width="72" height="72" style="border-radius:50%;object-fit:cover">
+<label>Name <input id="nm" maxlength="40"></label>
+<label>New picture <input id="file" type="file" accept="image/*"></label>
+<p><button id="save">Save profile</button> <button id="out">Sign out</button> <span id="msg" role="status"></span></p>
+</article>
+<h1>Your guide to SAT math.</h1>
+<p>Review every topic, learn the built-in Desmos calculator and practice, whatever level you're starting from. The math section has two modules, each with 22 questions in 35 minutes.</p>
+<svg viewBox="0 0 400 150" role="img" aria-label="A line touching a parabola at one point">
+<path d="M0 120H400M200 0V150" stroke="currentColor" opacity=".35"/>
+<path d="M90 10Q200 210 310 10" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<path d="M120 150L330 45" stroke="var(--red)" stroke-width="3"/>
+<circle cx="241" cy="89" r="6" fill="currentColor"/>
+</svg>
+<p><a href="https://www.desmos.com/testing/cb-digital-sat/graphing" target="_blank" rel="noopener">Open the SAT version of Desmos</a> and practice beside this page.</p>
+
+<h2>All four topic areas</h2>
+<p>The math section has 44 questions. Start with Algebra and Advanced math, which make up most of them.</p>
+<div class="grid one">
+<article class="ds"><h3><span>1</span>Algebra</h3><p><b>13 to 15 questions, about 35%</b></p><p><b>What is tested</b></p><ul><li>Linear equations and inequalities in one variable</li><li>Linear functions and equations in two variables</li><li>Systems of two linear equations</li></ul><p><b>Main idea:</b> Find what changes at a steady rate. In y = mx + b, m is the change per 1 unit of x and b is the value when x = 0.</p><p class="type"><b>Worked example:</b> A gym costs $20 to join and $15 a month. After how many months is the total $110?</p><ol><li>Write the model: 15m + 20 = 110.</li><li>Subtract 20: 15m = 90.</li><li>Divide by 15: m = 6 months.</li></ol><p class="easy"><b>Desmos tip:</b> Graph y = 15x + 20 and y = 110, then click where they cross.</p><p class="hard"><b>Common mistake:</b> Mixing up the one-time fee (b) with the monthly rate (m).</p></article>
+<article class="ds"><h3><span>2</span>Advanced math</h3><p><b>13 to 15 questions, about 35%</b></p><p><b>What is tested</b></p><ul><li>Equivalent expressions</li><li>Quadratic and other nonlinear equations</li><li>Quadratic, exponential and other nonlinear functions</li></ul><p><b>Main idea:</b> Choose the form that shows what you need: factored form gives zeros, vertex form gives the highest or lowest point.</p><p class="type"><b>Worked example:</b> What is the minimum of f(x) = x² − 6x + 11?</p><ol><li>Half of −6 is −3.</li><li>Rewrite: f(x) = (x − 3)² + 2.</li><li>A square is never below 0, so the minimum is 2, at x = 3.</li></ol><p class="easy"><b>Desmos tip:</b> Graph the function and click the lowest point.</p><p class="hard"><b>Common mistake:</b> Giving x = 3 when the question asks for the minimum value, 2.</p></article>
+<article class="ds"><h3><span>3</span>Problem solving and data analysis</h3><p><b>5 to 7 questions, about 15%</b></p><p><b>What is tested</b></p><ul><li>Ratios, rates, units and percents</li><li>Data, scatterplots and probability</li><li>Sampling, margin of error and study design</li></ul><p><b>Main idea:</b> Write down the units and what the whole is before calculating.</p><p class="type"><b>Worked example:</b> A class has boys and girls in the ratio 3 : 5 and 32 students. How many are girls?</p><ol><li>The ratio has 3 + 5 = 8 equal parts.</li><li>One part is 32 ÷ 8 = 4.</li><li>Girls are 5 parts: 5 × 4 = 20.</li></ol><p class="easy"><b>Desmos tip:</b> Use mean(), median() and the percent key for data questions.</p><p class="hard"><b>Common mistake:</b> Using 3/5 as the share of boys. It is 3/8.</p></article>
+<article class="ds"><h3><span>4</span>Geometry and trigonometry</h3><p><b>5 to 7 questions, about 15%</b></p><p><b>What is tested</b></p><ul><li>Area and volume</li><li>Lines, angles, triangles and similarity</li><li>Right triangle trigonometry and circles</li></ul><p><b>Main idea:</b> Sketch the shape, label what you know, then pick the formula that links it to what you want.</p><p class="type"><b>Worked example:</b> A ladder 10 m long reaches 8 m up a wall. How far is its foot from the wall?</p><ol><li>The ladder is the hypotenuse.</li><li>a² + 8² = 10², so a² = 36.</li><li>a = 6 m.</li></ol><p class="easy"><b>Desmos tip:</b> Type a circle equation to see its center and radius.</p><p class="hard"><b>Common mistake:</b> Using the diameter where the radius is needed.</p></article>
+</div>
+
+<h2>Desmos functions to know</h2>
+<div class="grid one">
+<article class="ds"><h3><span>1</span>Intersections and zeros</h3><p><b>Use it when</b> the question asks where two things are equal, or where a graph is 0.</p><p class="type">Type: <code>y=x^2-3  and  y=2x</code></p><ol><li>Type each side as its own graph.</li><li>Click the gray dot where they cross.</li><li>Read x, then y. For zeros, click where the graph meets the x-axis.</li></ol><p class="easy"><b>Easy:</b> x + 4 = 7: graph y=x+4 and y=7, x = 3</p><p class="hard"><b>Hard:</b> y=x^2-3x and y=x+5 meet at x = −1 and 5</p></article>
+<article class="ds"><h3><span>2</span>Sliders</h3><p><b>Use it when</b> there is an unknown constant such as k.</p><p class="type">Type: <code>y=2x+k</code></p><ol><li>Type the equation with k.</li><li>Click “add slider”.</li><li>Drag until the graph does what the question says.</li></ol><p class="easy"><b>Easy:</b> y=2x+k through (1, 5): k = 3</p><p class="hard"><b>Hard:</b> x^2-6x+k touches the x-axis once: k = 9</p></article>
+<article class="ds"><h3><span>3</span>Regression</h3><p><b>Use it when</b> you have points and need the equation.</p><p class="type">Type: <code>y_1~mx_1+b</code></p><ol><li>Add a table and enter the points.</li><li>On a new line, type the model with ~.</li><li>Read the values listed under it.</li></ol><p class="easy"><b>Easy:</b> (0, 1), (2, 5): y = 2x + 1</p><p class="hard"><b>Hard:</b> (0, 3), (1, 6), (2, 11) with y_1~ax_1^2+bx_1+c: a = 1, b = 2, c = 3</p></article>
+<article class="ds"><h3><span>4</span>Statistics</h3><p><b>Use it when</b> the question asks for an average or a middle value.</p><p class="type">Type: <code>mean([4,8,15])</code></p><ol><li>Put the numbers inside square brackets.</li><li>Use mean for the average, median for the middle value.</li></ol><p class="easy"><b>Easy:</b> mean([2,4,6]) = 4</p><p class="hard"><b>Hard:</b> y=mean([7,9,x,14]) meets y=11 at x = 14</p></article>
+<article class="ds"><h3><span>5</span>One-variable equations</h3><p><b>Use it when</b> there is only x to solve for.</p><p class="type">Type: <code>3x+5=20</code></p><ol><li>Type the whole equation.</li><li>Each vertical line is a solution.</li><li>Click where it meets the x-axis to read it.</li></ol><p class="easy"><b>Easy:</b> 2x−1=9 gives x = 5</p><p class="hard"><b>Hard:</b> (x+2)/3=x−4 gives x = 7</p></article>
+<article class="ds"><h3><span>6</span>Function values</h3><p><b>Use it when</b> you need f of a number.</p><p class="type">Type: <code>f(x)=x^2-4x</code></p><ol><li>Define the function on one line.</li><li>Type f(number) on the next line.</li></ol><p class="easy"><b>Easy:</b> f(x)=x+5, f(2) = 7</p><p class="hard"><b>Hard:</b> g(x)=2x^2−1, g(g(2)) = 97</p></article>
+<article class="ds"><h3><span>7</span>Inequalities</h3><p><b>Use it when</b> the answer is a region or must satisfy two conditions.</p><p class="type">Type: <code>y&gt;2x+1</code></p><ol><li>Type each inequality.</li><li>The darker overlap satisfies both.</li><li>A dashed edge is not included.</li></ol><p class="easy"><b>Easy:</b> y&gt;3 shades everything above 3</p><p class="hard"><b>Hard:</b> (2, 3) lies in both y&gt;x and y&lt;2x+1</p></article>
+<article class="ds"><h3><span>8</span>Restrictions</h3><p><b>Use it when</b> x is limited to an interval.</p><p class="type">Type: <code>y=x^2{x&gt;0}</code></p><ol><li>Write the function.</li><li>Add the limits in curly braces.</li></ol><p class="easy"><b>Easy:</b> y=x{x&gt;0} shows the right half</p><p class="hard"><b>Hard:</b> y=(x−2)^2{0&lt;=x&lt;=5}: maximum is 9</p></article>
+<article class="ds"><h3><span>9</span>Exponential regression</h3><p><b>Use it when</b> values grow or shrink by a constant factor.</p><p class="type">Type: <code>y_1~ab^{x_1}</code></p><ol><li>Enter the points in a table.</li><li>Type the exponential model with ~.</li><li>a is the start value and b the factor.</li></ol><p class="easy"><b>Easy:</b> (0, 2), (1, 6): a = 2, b = 3</p><p class="hard"><b>Hard:</b> (2, 12), (5, 96): a = 3, b = 2</p></article>
+<article class="ds"><h3><span>10</span>Spread of data</h3><p><b>Use it when</b> you compare how spread out two data sets are.</p><p class="type">Type: <code>stdev([2,4,9])</code></p><ol><li>Type stdev for each list.</li><li>The larger result means more spread out.</li></ol><p class="easy"><b>Easy:</b> total([1,2,3]) = 6</p><p class="hard"><b>Hard:</b> stdev([4,5,6]) = 1 but stdev([1,5,9]) = 4</p></article>
+<article class="ds"><h3><span>11</span>Percents</h3><p><b>Use it when</b> you need a percent of a number.</p><p class="type">Type: <code>15% of 80</code></p><ol><li>Type the number, then %.</li><li>Desmos adds “of”. Type the second number.</li></ol><p class="easy"><b>Easy:</b> 10% of 50 = 5</p><p class="hard"><b>Hard:</b> 40% of x is 30: y=0.4x meets y=30 at x = 75</p></article>
+<article class="ds"><h3><span>12</span>Trigonometry</h3><p><b>Use it when</b> the question has sine, cosine or tangent.</p><p class="type">Type: <code>sin(30)</code></p><ol><li>Open the wrench menu.</li><li>Choose degrees or radians to match the question.</li><li>Type the expression.</li></ol><p class="easy"><b>Easy:</b> sin(30) = 0.5 in degrees</p><p class="hard"><b>Hard:</b> y=tan(x){0&lt;x&lt;90} meets y=1 at x = 45</p></article>
+</div>
+
+<h2>Lessons with examples</h2>
+<article class="ls"><h3>Linear equations</h3><p>Get x alone. Whatever you do to one side, do to the other.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>Solve 3(x − 4) = 2x + 5</p><ol><li>Multiply 3 by both terms in the brackets<b>3x − 12 = 2x + 5</b></li><li>Subtract 2x from both sides<b>x − 12 = 5</b></li><li>Add 12 to both sides<b>x = 17</b></li></ol><p class="ans">Answer: <b>x = 17</b></p><p class="oops"><span>Common mistake</span>Writing 3x − 4. The 3 also multiplies the 4.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>Solve x + 7 = 15</p><details><summary>Show steps</summary><ol><li>We want x alone, so take 7 from both sides<em>x = 15 − 7</em></li><li>Work it out<em>x = 8</em></li></ol><p><b>Answer: x = 8</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>Solve 5x − 3 = 22</p><details><summary>Show steps</summary><ol><li>Get rid of −3 by adding 3 to both sides<em>5x = 25</em></li><li>5x means 5 times x, so divide by 5<em>x = 5</em></li></ol><p><b>Answer: x = 5</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Solve x/4 + 6 = 11</p><details><summary>Show steps</summary><ol><li>Take 6 from both sides<em>x/4 = 5</em></li><li>x is divided by 4, so multiply by 4<em>x = 20</em></li></ol><p><b>Answer: x = 20</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>Solve (2x + 1)/3 = (x + 4)/2</p><details><summary>Show steps</summary><ol><li>Remove the fractions: multiply both sides by 6<em>2(2x + 1) = 3(x + 4)</em></li><li>Multiply out the brackets<em>4x + 2 = 3x + 12</em></li><li>Take 3x from both sides<em>x + 2 = 12</em></li><li>Take 2 from both sides<em>x = 10</em></li></ol><p><b>Answer: x = 10</b></p></details></div></article>
+<article class="ls"><h3>Linear models</h3><p>A starting amount plus the same amount each time: total = rate × number + start.</p><p class="ask"><span>Worked example <i class="tag mint">Easy</i></span>A taxi costs $3 to start and $2 per km. How far can you go for $15?</p><ol><li>Write the equation, with x for kilometres<b>2x + 3 = 15</b></li><li>Take away the starting fee<b>2x = 12</b></li><li>Divide by the price per km<b>x = 6</b></li></ol><p class="ans">Answer: <b>6 km</b></p><p class="oops"><span>Common mistake</span>Swapping the starting fee (3) and the price per km (2).</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>A 10 cm plant grows 3 cm a week. How tall is it after 5 weeks?</p><details><summary>Show steps</summary><ol><li>The plant grows 3 cm, 5 times<em>3 × 5 = 15</em></li><li>Add the height it started with<em>10 + 15 = 25</em></li></ol><p><b>Answer: 25 cm</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>A phone plan costs $20 plus $0.10 per message. The bill is $32. How many messages?</p><details><summary>Show steps</summary><ol><li>Take away the fixed $20 to see what the messages cost<em>32 − 20 = 12</em></li><li>Each message is $0.10, so divide<em>12 ÷ 0.10 = 120</em></li></ol><p><b>Answer: 120 messages</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>A 200 L tank drains 8 L a minute. When are 40 L left?</p><details><summary>Show steps</summary><ol><li>Find how much water must leave<em>200 − 40 = 160</em></li><li>8 L leaves each minute, so divide<em>160 ÷ 8 = 20</em></li></ol><p><b>Answer: After 20 minutes</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>With a fixed fee, 3 shirts cost $41 and 7 cost $81. What do 10 cost?</p><details><summary>Show steps</summary><ol><li>7 shirts minus 3 shirts is 4 shirts. Find their cost<em>81 − 41 = 40</em></li><li>Find the price of one shirt<em>40 ÷ 4 = 10</em></li><li>Take the price of 3 shirts from $41 to find the fee<em>41 − 30 = 11</em></li><li>Add the cost of 10 shirts and the fee<em>100 + 11 = 111</em></li></ol><p><b>Answer: $111</b></p></details></div></article>
+<article class="ls"><h3>Inequalities</h3><p>Solve it like an equation. If you multiply or divide by a negative number, turn the sign around.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>Solve −2x + 3 > 11</p><ol><li>Subtract 3 from both sides<b>−2x > 8</b></li><li>Divide by −2 and turn > into <<b>x &lt; −4</b></li></ol><p class="ans">Answer: <b>x is less than −4</b></p><p class="oops"><span>Common mistake</span>Forgetting to turn the sign around.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>Solve x + 5 &lt; 12</p><details><summary>Show steps</summary><ol><li>Take 5 from both sides<em>x &lt; 12 − 5</em></li><li>Work it out<em>x &lt; 7</em></li></ol><p><b>Answer: x &lt; 7</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>Solve 3x ≥ 18</p><details><summary>Show steps</summary><ol><li>Divide both sides by 3<em>x ≥ 18 ÷ 3</em></li><li>3 is positive, so the sign stays the same<em>x ≥ 6</em></li></ol><p><b>Answer: x ≥ 6</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Solve 4x − 7 ≤ 2x + 9</p><details><summary>Show steps</summary><ol><li>Take 2x from both sides<em>2x − 7 ≤ 9</em></li><li>Add 7 to both sides<em>2x ≤ 16</em></li><li>Divide by 2<em>x ≤ 8</em></li></ol><p><b>Answer: x ≤ 8</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>You have $50. Tickets are $8 each plus one $6 fee. What is the most you can buy?</p><details><summary>Show steps</summary><ol><li>Tickets plus the fee cannot be more than $50<em>8n + 6 ≤ 50</em></li><li>Take away the fee<em>8n ≤ 44</em></li><li>Divide by 8<em>n ≤ 5.5</em></li><li>You cannot buy half a ticket, so round down<em>n = 5</em></li></ol><p><b>Answer: 5 tickets</b></p></details></div></article>
+<article class="ls"><h3>Systems of equations</h3><p>Find one x and one y that work in both equations.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>2x + y = 11 and x − y = 1. Find x and y.</p><ol><li>Add the equations, so y cancels<b>3x = 12</b></li><li>Divide by 3<b>x = 4</b></li><li>Put 4 into x − y = 1<b>y = 3</b></li></ol><p class="ans">Answer: <b>x = 4 and y = 3</b></p><p class="oops"><span>Common mistake</span>Giving x when the question asks for y.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>x + y = 10 and x − y = 2</p><details><summary>Show steps</summary><ol><li>Add the two equations. The y parts cancel<em>2x = 12</em></li><li>Divide by 2<em>x = 6</em></li><li>Put 6 into x + y = 10<em>y = 4</em></li></ol><p><b>Answer: x = 6, y = 4</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>y = 2x and x + y = 12</p><details><summary>Show steps</summary><ol><li>The second equation says x + y = 12. Write 2x instead of y<em>x + 2x = 12</em></li><li>Add the x parts<em>3x = 12</em></li><li>Divide by 3, then double it for y<em>x = 4, y = 8</em></li></ol><p><b>Answer: x = 4, y = 8</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>3x + 2y = 16 and x + 2y = 8</p><details><summary>Show steps</summary><ol><li>Both have 2y, so subtract the equations<em>2x = 8</em></li><li>Divide by 2<em>x = 4</em></li><li>Put 4 into x + 2y = 8<em>4 + 2y = 8</em></li><li>Solve for y<em>y = 2</em></li></ol><p><b>Answer: x = 4, y = 2</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>2x + 3y = 12 and 4x + ky = 30 have no solution. Find k.</p><details><summary>Show steps</summary><ol><li>No solution means the two lines never meet: they are parallel</li><li>Make the x parts match by doubling the first equation<em>4x + 6y = 24</em></li><li>Compare with 4x + ky = 30. The y parts must match<em>k = 6</em></li></ol><p><b>Answer: k = 6</b></p></details></div></article>
+<article class="ls"><h3>Quadratics</h3><p>Make one side 0, then split the other side into two brackets.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>Solve x² − 7x + 12 = 0</p><ol><li>Find two numbers that multiply to 12 and add to −7<b>−3 and −4</b></li><li>Write them in brackets<b>(x − 3)(x − 4) = 0</b></li><li>One of the brackets must be 0<b>x = 3 or x = 4</b></li></ol><p class="ans">Answer: <b>x = 3 or x = 4</b></p><p class="oops"><span>Common mistake</span>Giving only one of the two answers.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>Solve x² = 49</p><details><summary>Show steps</summary><ol><li>Find a number that gives 49 when multiplied by itself<em>7 × 7 = 49</em></li><li>A negative number works too<em>(−7) × (−7) = 49</em></li></ol><p><b>Answer: x = 7 or x = −7</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>Solve x² − 5x = 0</p><details><summary>Show steps</summary><ol><li>Both parts have x, so take x outside<em>x(x − 5) = 0</em></li><li>One part must be 0<em>x = 0 or x − 5 = 0</em></li></ol><p><b>Answer: x = 0 or x = 5</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Solve x² + 2x − 15 = 0</p><details><summary>Show steps</summary><ol><li>Find two numbers that multiply to −15 and add to 2<em>5 and −3</em></li><li>Write them in brackets<em>(x + 5)(x − 3) = 0</em></li><li>One bracket must be 0<em>x = −5 or x = 3</em></li></ol><p><b>Answer: x = −5 or x = 3</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>Solve 2x² − 7x + 3 = 0</p><details><summary>Show steps</summary><ol><li>Split into two brackets<em>(2x − 1)(x − 3) = 0</em></li><li>Make the first bracket 0<em>2x − 1 = 0, so x = 1/2</em></li><li>Make the second bracket 0<em>x − 3 = 0, so x = 3</em></li></ol><p><b>Answer: x = 1/2 or x = 3</b></p></details></div></article>
+<article class="ls"><h3>Percents</h3><p>Turn each change into a number you multiply by: up 25% is × 1.25, down 20% is × 0.80.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>An $80 price rises 25%, then falls 20%. What is the final price?</p><ol><li>Apply the rise<b>80 × 1.25 = 100</b></li><li>Apply the fall to the new price<b>100 × 0.80 = 80</b></li></ol><p class="ans">Answer: <b>$80</b></p><p class="oops"><span>Common mistake</span>Working out 25% − 20% = 5%. The fall is taken from the new price.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>What is 20% of 60?</p><details><summary>Show steps</summary><ol><li>Turn 20% into a decimal<em>20% = 0.20</em></li><li>“Of” means multiply<em>0.20 × 60 = 12</em></li></ol><p><b>Answer: 12</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>15 is what percent of 60?</p><details><summary>Show steps</summary><ol><li>Divide the part by the whole<em>15 ÷ 60 = 0.25</em></li><li>Multiply by 100 to get a percent<em>25%</em></li></ol><p><b>Answer: 25%</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>After 30% off, a bag costs $56. What was the first price?</p><details><summary>Show steps</summary><ol><li>30% off means you pay the other 70%<em>100% − 30% = 70%</em></li><li>70% of the first price is $56<em>0.70 × price = 56</em></li><li>Divide by 0.70<em>price = 80</em></li></ol><p><b>Answer: $80</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>A price rises 20%. What percent fall brings it back?</p><details><summary>Show steps</summary><ol><li>Imagine the price is $100. A 20% rise makes it<em>$120</em></li><li>To get back to $100, it must fall by<em>$20</em></li><li>Compare the fall with the new price, $120<em>20 ÷ 120 = about 16.7%</em></li></ol><p><b>Answer: About 16.7%</b></p></details></div></article>
+<article class="ls"><h3>Exponential growth</h3><p>The amount is multiplied by the same number again and again.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>500 doubles every 3 years. How much is there after 12 years?</p><ol><li>Count how many times it doubles<b>12 ÷ 3 = 4</b></li><li>Double 500 four times<b>500 × 2⁴ = 8000</b></li></ol><p class="ans">Answer: <b>8000</b></p><p class="oops"><span>Common mistake</span>Using 12 as the power. It doubles only 4 times.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>What is 3 × 2⁴?</p><details><summary>Show steps</summary><ol><li>2⁴ means four 2s multiplied<em>2 × 2 × 2 × 2 = 16</em></li><li>Multiply by 3<em>3 × 16 = 48</em></li></ol><p><b>Answer: 48</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>100 cells triple every hour. How many after 2 hours?</p><details><summary>Show steps</summary><ol><li>Triple once for the first hour<em>100 × 3 = 300</em></li><li>Triple again for the second hour<em>300 × 3 = 900</em></li></ol><p><b>Answer: 900</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>$1000 grows 10% a year. What is it worth after 3 years?</p><details><summary>Show steps</summary><ol><li>Growing 10% means multiplying by 1.1. After year 1<em>$1100</em></li><li>After year 2<em>$1210</em></li><li>After year 3<em>$1331</em></li></ol><p><b>Answer: $1331</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>800 g halves every 5 hours. When is 50 g left?</p><details><summary>Show steps</summary><ol><li>Halve again and again until you reach 50<em>800 → 400 → 200 → 100 → 50</em></li><li>Count the halvings<em>4</em></li><li>Each halving takes 5 hours<em>4 × 5 = 20</em></li></ol><p><b>Answer: After 20 hours</b></p></details></div></article>
+<article class="ls"><h3>Mean and median</h3><p>Mean: add all values and divide by how many. Median: the middle value when in order.</p><p class="ask"><span>Worked example <i class="tag mint">Easy</i></span>Find the mean and median of 2, 3, 3, 4, 18</p><ol><li>Add the values<b>2 + 3 + 3 + 4 + 18 = 30</b></li><li>Divide by 5 to get the mean<b>30 ÷ 5 = 6</b></li><li>Take the middle value for the median<b>3</b></li></ol><p class="ans">Answer: <b>Mean 6, median 3</b></p><p class="oops"><span>Common mistake</span>Mixing them up. One very large value (18) pulls the mean up.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>Find the mean of 4, 6, 8</p><details><summary>Show steps</summary><ol><li>Add the numbers<em>4 + 6 + 8 = 18</em></li><li>Divide by how many there are<em>18 ÷ 3 = 6</em></li></ol><p><b>Answer: 6</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Find the median of 9, 3, 7, 1</p><details><summary>Show steps</summary><ol><li>Put the numbers in order<em>1, 3, 7, 9</em></li><li>There are two middle numbers<em>3 and 7</em></li><li>Find the number halfway between them<em>(3 + 7) ÷ 2 = 5</em></li></ol><p><b>Answer: 5</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Five numbers have mean 12. Four are 8, 11, 13, 14. Find the fifth.</p><details><summary>Show steps</summary><ol><li>Mean 12 for five numbers gives the total<em>12 × 5 = 60</em></li><li>Add the four you know<em>8 + 11 + 13 + 14 = 46</em></li><li>The fifth is what is missing<em>60 − 46 = 14</em></li></ol><p><b>Answer: 14</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>10 students average 70 and 5 others average 85. What is the average of all 15?</p><details><summary>Show steps</summary><ol><li>Find the total for the group of 10<em>10 × 70 = 700</em></li><li>Find the total for the group of 5<em>5 × 85 = 425</em></li><li>Divide both totals by all 15 students<em>1125 ÷ 15 = 75</em></li></ol><p><b>Answer: 75</b></p></details></div></article>
+<article class="ls"><h3>Right triangles</h3><p>a² + b² = c², where c is the longest side. Sine = opposite side ÷ longest side.</p><p class="ask"><span>Worked example <i class="tag sky">Medium</i></span>The two shorter sides are 6 and 8. Find the sine of the angle opposite 6.</p><ol><li>Square the two sides and add<b>36 + 64 = 100</b></li><li>Take the square root to get the longest side<b>c = 10</b></li><li>Divide the opposite side by it<b>6 ÷ 10 = 0.6</b></li></ol><p class="ans">Answer: <b>0.6</b></p><p class="oops"><span>Common mistake</span>Using 8 as the longest side.</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>The shorter sides are 3 and 4. Find the longest side.</p><details><summary>Show steps</summary><ol><li>Square both sides and add<em>9 + 16 = 25</em></li><li>Take the square root<em>√25 = 5</em></li></ol><p><b>Answer: 5</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>The longest side is 13 and one side is 5. Find the other.</p><details><summary>Show steps</summary><ol><li>Square the longest side and the side you know<em>169 and 25</em></li><li>Subtract<em>169 − 25 = 144</em></li><li>Take the square root<em>√144 = 12</em></li></ol><p><b>Answer: 12</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>sin A = 3/5 and the longest side is 20. Find the side opposite A.</p><details><summary>Show steps</summary><ol><li>Sine means opposite ÷ longest side<em>opposite ÷ 20 = 3/5</em></li><li>Multiply both sides by 20<em>opposite = 12</em></li></ol><p><b>Answer: 12</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>sin(3k + 10)° = cos(k + 20)°, both angles acute. Find k.</p><details><summary>Show steps</summary><ol><li>When sin of one angle equals cos of another, they add to 90°<em>(3k + 10) + (k + 20) = 90</em></li><li>Add like parts<em>4k + 30 = 90</em></li><li>Take 30 from both sides<em>4k = 60</em></li><li>Divide by 4<em>k = 15</em></li></ol><p><b>Answer: k = 15</b></p></details></div></article>
+<article class="ls"><h3>Circle equations</h3><p>(x − h)² + (y − k)² = r² has centre (h, k) and radius r.</p><p class="ask"><span>Worked example <i class="tag peach">Hard</i></span>Find the centre and radius of x² + y² − 6x = 16</p><ol><li>Add 9 to both sides to complete the square<b>x² − 6x + 9 + y² = 25</b></li><li>Write it in circle form<b>(x − 3)² + y² = 25</b></li><li>Read the centre, and take the root of 25<b>(3, 0) and 5</b></li></ol><p class="ans">Answer: <b>Centre (3, 0), radius 5</b></p><p class="oops"><span>Common mistake</span>Saying the radius is 25. That is r².</p><h4>Now you try</h4><div class="try"><p><i class="tag mint">Easy</i>What is the radius of x² + y² = 36?</p><details><summary>Show steps</summary><ol><li>This circle form is x² + y² = r²<em>r² = 36</em></li><li>Take the square root<em>r = 6</em></li></ol><p><b>Answer: 6</b></p></details></div><div class="try"><p><i class="tag mint">Easy</i>Find the centre and radius of (x − 2)² + (y + 5)² = 9</p><details><summary>Show steps</summary><ol><li>For the centre, use the opposite signs<em>(2, −5)</em></li><li>For the radius, take the square root of 9<em>r = 3</em></li></ol><p><b>Answer: Centre (2, −5), radius 3</b></p></details></div><div class="try"><p><i class="tag sky">Medium</i>Write the circle with centre (1, 4) through (4, 8).</p><details><summary>Show steps</summary><ol><li>The radius is the distance from (1, 4) to (4, 8). Across and up are<em>3 and 4</em></li><li>Square and add<em>r² = 25</em></li><li>Put the centre and r² into (x − h)² + (y − k)² = r²<em>(x − 1)² + (y − 4)² = 25</em></li></ol><p><b>Answer: (x − 1)² + (y − 4)² = 25</b></p></details></div><div class="try"><p><i class="tag peach">Hard</i>Find the radius of x² + y² + 4x − 10y = 7</p><details><summary>Show steps</summary><ol><li>Group x with x and y with y<em>x² + 4x + y² − 10y = 7</em></li><li>Add 4 and 25 to both sides to make squares<em>(x + 2)² + (y − 5)² = 36</em></li><li>Take the square root of 36<em>r = 6</em></li></ol><p><b>Answer: 6</b></p></details></div></article>
+<h2>SAT formulas</h2>
+<p>Pick a topic. Read the name, learn the formula, then try the examples. The test’s reference sheet covers only some geometry.</p>
+<div id="fx">
+<div class="topic"><h3>Lines</h3>
+<article class="fm"><h4>Find the slope from two points</h4><p class="big">slope m = (y₂−y₁)/(x₂−x₁)</p><p><b>Easy:</b> (1, 2) and (3, 8): m = 6/2 = 3</p><ol class="how"><li>Slope = change in y ÷ change in x</li><li>y: 8 − 2 = 6, x: 3 − 1 = 2</li><li>6 ÷ 2 = 3</li></ol><p><b>Hard:</b> (−3, 5), (5, −11): m = −2</p><ol class="how"><li>y: −11 − 5 = −16</li><li>x: 5 − (−3) = 8</li><li>−16 ÷ 8 = −2</li></ol></article>
+<article class="fm"><h4>Equation of a line</h4><p class="big">y = mx + b</p><p><b>Easy:</b> m = 2, b = 5, x = 3: y = 11</p><ol class="how"><li>Put 2, 3, 5 into y = mx + b</li><li>y = 2·3 + 5 = 11</li></ol><p><b>Hard:</b> line through (2, 7), (6, 19): y = 3x + 1</p><ol class="how"><li>m = (19 − 7)/(6 − 2) = 3</li><li>7 = 3·2 + b, so b = 1</li></ol></article>
+<article class="fm"><h4>Line from a point and a slope</h4><p class="big">y − y₁ = m(x − x₁)</p><p><b>Easy:</b> slope 4 through (1, 2): y − 2 = 4(x − 1)</p><ol class="how"><li>m = 4, x₁ = 1, y₁ = 2</li><li>Put them into the formula</li></ol><p><b>Hard:</b> through (−2, 5), (4, 2): y − 5 = −½(x + 2)</p><ol class="how"><li>m = (2 − 5)/(4 + 2) = −½</li><li>Use the point (−2, 5)</li></ol></article>
+<article class="fm"><h4>Slope from standard form</h4><p class="big">Ax + By = C has slope −A/B</p><p><b>Easy:</b> 3x + 4y = 12: slope −3/4</p><ol class="how"><li>A = 3, B = 4</li><li>Slope = −A/B</li></ol><p><b>Hard:</b> kx + 6y = 7 has slope 2/3: k = −4</p><ol class="how"><li>Slope is −k/6</li><li>−k/6 = 2/3, so k = −4</li></ol></article>
+<article class="fm"><h4>Parallel and perpendicular lines</h4><p class="big">parallel: same slope; perpendicular: m₁m₂ = −1</p><p><b>Easy:</b> to y = 2x + 1: parallel slope 2, perpendicular −1/2</p><ol class="how"><li>Parallel keeps the slope 2</li><li>Perpendicular flips it and changes the sign</li></ol><p><b>Hard:</b> perpendicular to 2x − 5y = 1 at (2, 3): y = −(5/2)x + 8</p><ol class="how"><li>Old slope 2/5, new slope −5/2</li><li>3 = −(5/2)·2 + b, so b = 8</li></ol></article>
+<article class="fm"><h4>Middle of two points</h4><p class="big">midpoint ((x₁+x₂)/2, (y₁+y₂)/2)</p><p><b>Easy:</b> (2, 4) and (6, 10): (4, 7)</p><ol class="how"><li>x: (2 + 6)/2 = 4</li><li>y: (4 + 10)/2 = 7</li></ol><p><b>Hard:</b> midpoint (3, −1), one end (−2, 4): other (8, −6)</p><ol class="how"><li>(−2 + x)/2 = 3, so x = 8</li><li>(4 + y)/2 = −1, so y = −6</li></ol></article>
+<article class="fm"><h4>Distance between two points</h4><p class="big">distance √((x₂−x₁)² + (y₂−y₁)²)</p><p><b>Easy:</b> (0, 0) to (3, 4): 5</p><ol class="how"><li>Differences are 3 and 4</li><li>√(9 + 16) = 5</li></ol><p><b>Hard:</b> (1, k) to (7, 2) is 10, k &gt; 0: k = 10</p><ol class="how"><li>36 + (2 − k)² = 100</li><li>(2 − k)² = 64, so k = 10 or −6</li><li>k &gt; 0, so k = 10</li></ol></article>
+</div>
+<div class="topic"><h3>Quadratics</h3>
+<article class="fm"><h4>Solve any quadratic</h4><p class="big">x = (−b ± √(b²−4ac))/2a</p><p><b>Easy:</b> x² − 5x + 6 = 0: x = (5 ± 1)/2, so 3 or 2</p><ol class="how"><li>a = 1, b = −5, c = 6</li><li>√(25 − 24) = 1</li></ol><p><b>Hard:</b> 2x² − 4x − 3 = 0: x = (2 ± √10)/2</p><ol class="how"><li>√(16 + 24) = √40 = 2√10</li><li>x = (4 ± 2√10)/4</li></ol></article>
+<article class="fm"><h4>Count the solutions</h4><p class="big">b²−4ac: positive 2, zero 1, negative 0 real solutions</p><p><b>Easy:</b> x² + 2x + 5: 4 − 20 = −16, no real solutions</p><ol class="how"><li>b² − 4ac = 2² − 4·1·5 = −16</li><li>Negative means no real solutions</li></ol><p><b>Hard:</b> 3x² + kx + 12 = 0, one solution, k &gt; 0: k = 12</p><ol class="how"><li>One solution means b² − 4ac = 0</li><li>k² − 144 = 0</li></ol></article>
+<article class="fm"><h4>Find the turning point</h4><p class="big">vertex x = −b/2a</p><p><b>Easy:</b> y = x² − 8x + 1: x = 4</p><ol class="how"><li>x = −(−8)/2 = 4</li></ol><p><b>Hard:</b> maximum of −2x² + 12x − 7: at x = 3, value 11</p><ol class="how"><li>x = −12/(2·−2) = 3</li><li>−18 + 36 − 7 = 11</li></ol></article>
+<article class="fm"><h4>Read the turning point directly</h4><p class="big">y = a(x−h)² + k has vertex (h, k)</p><p><b>Easy:</b> y = (x − 2)² + 7: vertex (2, 7)</p><ol class="how"><li>Compare with a(x − h)² + k</li></ol><p><b>Hard:</b> x² − 10x + 31 = (x − 5)² + 6</p><ol class="how"><li>Half of −10 is −5</li><li>(x − 5)² = x² − 10x + 25</li><li>Add 6 to reach 31</li></ol></article>
+<article class="fm"><h4>Add or multiply the solutions</h4><p class="big">sum of roots −b/a, product c/a</p><p><b>Easy:</b> x² − 5x + 6: sum 5, product 6</p><ol class="how"><li>a = 1, b = −5, c = 6</li><li>Sum = −b/a, product = c/a</li></ol><p><b>Hard:</b> 3x² − 18x + 5: sum 6, product 5/3</p><ol class="how"><li>a = 3, b = −18, c = 5</li><li>Sum = 18/3, product = 5/3</li></ol></article>
+<article class="fm"><h4>Difference of squares</h4><p class="big">a²−b² = (a−b)(a+b)</p><p><b>Easy:</b> x² − 49 = (x − 7)(x + 7)</p><ol class="how"><li>49 = 7²</li><li>Write (x − 7)(x + 7)</li></ol><p><b>Hard:</b> 16x⁴ − 81 = (4x² + 9)(2x − 3)(2x + 3)</p><ol class="how"><li>(4x²)² − 9²</li><li>4x² − 9 splits again</li></ol></article>
+<article class="fm"><h4>Square of a sum or difference</h4><p class="big">(a±b)² = a² ± 2ab + b²</p><p><b>Easy:</b> (x + 3)² = x² + 6x + 9</p><ol class="how"><li>x² + 2·3x + 3²</li></ol><p><b>Hard:</b> x² + bx + 49 is a perfect square: b = ±14</p><ol class="how"><li>49 = 7²</li><li>Middle term is ±2·7x</li></ol></article>
+</div>
+<div class="topic"><h3>Exponents and growth</h3>
+<article class="fm"><h4>Multiply or divide powers</h4><p class="big">xᵃ·xᵇ = xᵃ⁺ᵇ and xᵃ/xᵇ = xᵃ⁻ᵇ</p><p><b>Easy:</b> x²·x³ = x⁵, x⁷/x⁴ = x³</p><ol class="how"><li>Multiply: add powers</li><li>Divide: subtract powers</li></ol><p><b>Hard:</b> x⁵·x⁻² / x⁻⁴ = x⁷</p><ol class="how"><li>x⁵·x⁻² = x³</li><li>x³ ÷ x⁻⁴ = x⁷</li></ol></article>
+<article class="fm"><h4>Power of a power and negative powers</h4><p class="big">(xᵃ)ᵇ = xᵃᵇ and x⁻ᵃ = 1/xᵃ</p><p><b>Easy:</b> (x²)³ = x⁶, 2⁻³ = 1/8</p><ol class="how"><li>(x²)³: 2 × 3 = 6</li><li>2⁻³ = 1 ÷ 2³</li></ol><p><b>Hard:</b> (2x⁻³)⁻² = x⁶/4</p><ol class="how"><li>2⁻² = 1/4</li><li>(x⁻³)⁻² = x⁶</li></ol></article>
+<article class="fm"><h4>Fraction powers</h4><p class="big">x^(a/b) = the b-th root of xᵃ</p><p><b>Easy:</b> 8^(2/3) = 2² = 4</p><ol class="how"><li>Cube root of 8 is 2</li><li>2² = 4</li></ol><p><b>Hard:</b> 27^(−2/3) = 1/9</p><ol class="how"><li>Cube root of 27 is 3</li><li>3² = 9</li><li>Negative power: 1/9</li></ol></article>
+<article class="fm"><h4>Growth and decay</h4><p class="big">y = a(1 ± r)ᵗ</p><p><b>Easy:</b> $200 up 10% for 2 years: 200 × 1.1² = $242</p><ol class="how"><li>10% growth means × 1.1</li><li>Two years means × 1.1 twice</li></ol><p><b>Hard:</b> 800 falls 15% yearly, 3 years: 800 × 0.85³ = 491.3</p><ol class="how"><li>15% fall means × 0.85</li><li>0.85³ = 0.614125</li></ol></article>
+<article class="fm"><h4>Compound interest</h4><p class="big">compound interest A = P(1 + r/n)ⁿᵗ</p><p><b>Easy:</b> $1000 at 4%, quarterly, 1 year: 1000 × 1.01⁴ ≈ $1040.60</p><ol class="how"><li>r/n = 0.01 and nt = 4</li><li>1000 × 1.01⁴</li></ol><p><b>Hard:</b> $5000 at 6%, monthly, 2 years: ≈ $5635.80</p><ol class="how"><li>r/n = 0.005 and nt = 24</li><li>5000 × 1.005²⁴</li></ol></article>
+</div>
+<div class="topic"><h3>Data and rates</h3>
+<article class="fm"><h4>Percent change</h4><p class="big">percent change = (new−old)/old × 100</p><p><b>Easy:</b> 40 to 50: 10/40 = 25%</p><ol class="how"><li>Change: 50 − 40 = 10</li><li>Divide by the old value, 40</li></ol><p><b>Hard:</b> $68 after 20% off: original 68/0.8 = $85</p><ol class="how"><li>80% of the price is left</li><li>0.8 × original = 68</li></ol></article>
+<article class="fm"><h4>Average</h4><p class="big">mean = sum/count</p><p><b>Easy:</b> 4, 6, 11: 21/3 = 7</p><ol class="how"><li>Add: 4 + 6 + 11 = 21</li><li>Divide by 3</li></ol><p><b>Hard:</b> mean of 5 numbers is 12, four total 43: fifth is 17</p><ol class="how"><li>Total of all five: 5 × 12 = 60</li><li>60 − 43 = 17</li></ol></article>
+<article class="fm"><h4>Probability</h4><p class="big">probability = wanted outcomes/all outcomes</p><p><b>Easy:</b> 2 red out of 10: 1/5</p><ol class="how"><li>2 wanted out of 10 total</li><li>Simplify</li></ol><p><b>Hard:</b> 12 of 30 play sport, 9 of the 12 are girls: P(girl given sport) = 3/4</p><ol class="how"><li>Only look at the 12 who play</li><li>9 of them are girls</li></ol></article>
+<article class="fm"><h4>Speed, distance and time</h4><p class="big">distance = rate × time</p><p><b>Easy:</b> 60 km/h for 3 h: 180 km</p><ol class="how"><li>distance = 60 × 3</li></ol><p><b>Hard:</b> 90 km at 60 km/h, back at 90: average 72 km/h</p><ol class="how"><li>Time there: 1.5 h, back: 1 h</li><li>180 km ÷ 2.5 h</li></ol></article>
+<article class="fm"><h4>Margin of error</h4><p class="big">range of estimate = estimate ± margin of error</p><p><b>Easy:</b> 45 ± 3: from 42 to 48</p><ol class="how"><li>45 − 3 = 42</li><li>45 + 3 = 48</li></ol><p><b>Hard:</b> 42% ± 3% of 5000 people: 1950 to 2250</p><ol class="how"><li>39% of 5000 = 1950</li><li>45% of 5000 = 2250</li></ol></article>
+</div>
+<div class="topic"><h3>Area and volume</h3>
+<article class="fm"><h4>Rectangle area</h4><p class="big">rectangle A = lw</p><p><b>Easy:</b> 5 by 3: 15</p><ol class="how"><li>Multiply length by width</li></ol><p><b>Hard:</b> perimeter 26, area 40: sides 5 and 8</p><ol class="how"><li>l + w = 13 and lw = 40</li><li>5 + 8 = 13 and 5 × 8 = 40</li></ol></article>
+<article class="fm"><h4>Triangle area</h4><p class="big">triangle A = ½bh</p><p><b>Easy:</b> b = 10, h = 4: 20</p><ol class="how"><li>½ × 10 × 4</li></ol><p><b>Hard:</b> area 30, height = base + 4: base 6</p><ol class="how"><li>½·b(b + 4) = 30</li><li>b² + 4b − 60 = 0</li><li>(b − 6)(b + 10) = 0</li></ol></article>
+<article class="fm"><h4>Circle area and circumference</h4><p class="big">circle A = πr², C = 2πr</p><p><b>Easy:</b> r = 3: A = 9π, C = 6π</p><ol class="how"><li>A = π·3²</li><li>C = 2π·3</li></ol><p><b>Hard:</b> C = 16π: A = 64π</p><ol class="how"><li>2πr = 16π, so r = 8</li><li>A = π·8²</li></ol></article>
+<article class="fm"><h4>Box volume</h4><p class="big">box V = lwh</p><p><b>Easy:</b> 2 × 3 × 4 = 24</p><ol class="how"><li>Multiply the three sides</li></ol><p><b>Hard:</b> cube surface area 150: volume 125</p><ol class="how"><li>6s² = 150, so s = 5</li><li>V = 5³</li></ol></article>
+<article class="fm"><h4>Cylinder volume</h4><p class="big">cylinder V = πr²h</p><p><b>Easy:</b> r = 2, h = 5: 20π</p><ol class="how"><li>π × 2² × 5</li></ol><p><b>Hard:</b> V = 72π, h = 8: r = 3</p><ol class="how"><li>π·r²·8 = 72π</li><li>r² = 9</li></ol></article>
+<article class="fm"><h4>Cone volume</h4><p class="big">cone V = ⅓πr²h</p><p><b>Easy:</b> r = 3, h = 4: 12π</p><ol class="how"><li>⅓ × π × 9 × 4</li></ol><p><b>Hard:</b> V = 100π, r = 5: h = 12</p><ol class="how"><li>100π = ⅓·π·25·h</li><li>h = 12</li></ol></article>
+<article class="fm"><h4>Sphere volume</h4><p class="big">sphere V = ⁴⁄₃πr³</p><p><b>Easy:</b> r = 3: 36π</p><ol class="how"><li>⁴⁄₃ × π × 27</li></ol><p><b>Hard:</b> V = 288π: r = 6</p><ol class="how"><li>⁴⁄₃r³ = 288</li><li>r³ = 216</li></ol></article>
+<article class="fm"><h4>Pyramid volume</h4><p class="big">pyramid V = ⅓lwh</p><p><b>Easy:</b> 3 by 4 base, h = 6: 24</p><ol class="how"><li>⅓ × (3 × 4) × 6</li></ol><p><b>Hard:</b> square base, V = 100, h = 12: side 5</p><ol class="how"><li>⅓·s²·12 = 100</li><li>s² = 25</li></ol></article>
+</div>
+<div class="topic"><h3>Angles, triangles and trigonometry</h3>
+<article class="fm"><h4>Angles of a triangle</h4><p class="big">triangle angles add to 180°</p><p><b>Easy:</b> 40° and 60°: third is 80°</p><ol class="how"><li>180 − 40 − 60</li></ol><p><b>Hard:</b> angles x, 2x, 3x: 30°, 60°, 90°</p><ol class="how"><li>x + 2x + 3x = 180</li><li>x = 30</li></ol></article>
+<article class="fm"><h4>Angles of a polygon</h4><p class="big">polygon angles add to (n−2)·180°</p><p><b>Easy:</b> hexagon: 4 × 180° = 720°</p><ol class="how"><li>6 sides: (6 − 2) × 180</li></ol><p><b>Hard:</b> each angle of a regular octagon: 135°</p><ol class="how"><li>Total: 6 × 180 = 1080</li><li>1080 ÷ 8</li></ol></article>
+<article class="fm"><h4>Pythagorean theorem</h4><p class="big">a² + b² = c²</p><p><b>Easy:</b> legs 5 and 12: c = 13</p><ol class="how"><li>c² = 25 + 144 = 169</li><li>c = 13</li></ol><p><b>Hard:</b> diagonal of a 2 × 3 × 6 box: 7</p><ol class="how"><li>First the base: √(4 + 9) = √13</li><li>Then √(13 + 36) = 7</li></ol></article>
+<article class="fm"><h4>45-45-90 triangle</h4><p class="big">45-45-90 sides: s, s, s√2</p><p><b>Easy:</b> s = 4: hypotenuse 4√2</p><ol class="how"><li>Multiply a leg by √2</li></ol><p><b>Hard:</b> hypotenuse 10: legs 5√2, area 25</p><ol class="how"><li>Leg = 10/√2 = 5√2</li><li>Area = ½ × (5√2)²</li></ol></article>
+<article class="fm"><h4>30-60-90 triangle</h4><p class="big">30-60-90 sides: x, x√3, 2x</p><p><b>Easy:</b> x = 5: sides 5, 5√3, 10</p><ol class="how"><li>Long leg is x√3</li><li>Hypotenuse is 2x</li></ol><p><b>Hard:</b> equilateral triangle, side 8: area 16√3</p><ol class="how"><li>Half is 4, height is 4√3</li><li>Area = ½ × 8 × 4√3</li></ol></article>
+<article class="fm"><h4>Sine, cosine and tangent</h4><p class="big">sin = opp/hyp, cos = adj/hyp, tan = opp/adj</p><p><b>Easy:</b> 3-4-5, angle opposite 3: sin 3/5, cos 4/5, tan 3/4</p><ol class="how"><li>Opposite 3, adjacent 4, hypotenuse 5</li></ol><p><b>Hard:</b> tan A = 5/12, A acute: cos A = 12/13</p><ol class="how"><li>Opposite 5, adjacent 12</li><li>Hypotenuse 13</li><li>cos = 12/13</li></ol></article>
+<article class="fm"><h4>Sine and cosine link</h4><p class="big">sin x° = cos(90−x)°</p><p><b>Easy:</b> sin 30° = cos 60°</p><ol class="how"><li>The two angles add to 90</li></ol><p><b>Hard:</b> sin(2x)° = cos(x + 30)°, acute angles: x = 20</p><ol class="how"><li>2x + (x + 30) = 90</li><li>3x = 60</li></ol></article>
+<article class="fm"><h4>Similar shapes</h4><p class="big">similar shapes, scale k: area k², volume k³</p><p><b>Easy:</b> k = 3: area × 9, volume × 27</p><ol class="how"><li>Area uses k², volume uses k³</li></ol><p><b>Hard:</b> similar areas 16 and 49, side 8 matches 14</p><ol class="how"><li>Area ratio 16:49, so side ratio 4:7</li><li>8 × 7/4 = 14</li></ol></article>
+</div>
+<div class="topic"><h3>Circles</h3>
+<article class="fm"><h4>Circle equation</h4><p class="big">(x−h)² + (y−k)² = r²</p><p><b>Easy:</b> (x − 1)² + (y + 2)² = 16: center (1, −2), r = 4</p><ol class="how"><li>Compare with (x − h)² + (y − k)² = r²</li></ol><p><b>Hard:</b> x² + y² + 4x − 10y = 7: center (−2, 5), r = 6</p><ol class="how"><li>(x + 2)² + (y − 5)² = 7 + 4 + 25</li><li>r² = 36</li></ol></article>
+<article class="fm"><h4>Degrees and radians</h4><p class="big">180° = π radians</p><p><b>Easy:</b> 90° = π/2</p><ol class="how"><li>90 × π/180</li></ol><p><b>Hard:</b> 5π/12 radians = 75°</p><ol class="how"><li>(5π/12) × 180/π</li></ol></article>
+<article class="fm"><h4>Arc length</h4><p class="big">arc length = (θ/360)·2πr</p><p><b>Easy:</b> θ = 90°, r = 4: 2π</p><ol class="how"><li>(90/360) × 2π × 4</li></ol><p><b>Hard:</b> arc 3π, r = 9: θ = 60°</p><ol class="how"><li>3π = (θ/360) × 18π</li><li>θ = 60</li></ol></article>
+<article class="fm"><h4>Sector area</h4><p class="big">sector area = (θ/360)·πr²</p><p><b>Easy:</b> θ = 90°, r = 4: 4π</p><ol class="how"><li>(90/360) × π × 16</li></ol><p><b>Hard:</b> sector 12π, r = 6: θ = 120°</p><ol class="how"><li>12π = (θ/360) × 36π</li><li>θ = 120</li></ol></article>
+</div>
+</div>
+
+<h2>Question bank</h2>
+<p><label>Level <select id="bl" style="font:inherit;padding:6px"><option>All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic <select id="bt" style="font:inherit;padding:6px;max-width:100%"></select></label></p>
+<article><p id="bn"></p><p id="bq" style="font-size:1.2rem"></p><details id="bd"><summary>Show answer</summary><p id="ba"></p></details>
+<p><button id="bp">Previous</button> <button id="bx">Next</button> <button id="br">Random</button></p></article>
+
+<h2>Official SAT practice</h2>
+<article><h3>College Board question bank</h3><p>Official questions you can filter by skill and difficulty.</p><p><a href="https://satsuitequestionbank.collegeboard.org" target="_blank" rel="noopener"><b>Open the question bank ↗</b></a></p></article>
+<article><h3>Bluebook practice tests</h3><p>Full-length practice tests in the real testing app.</p><p><a href="https://bluebook.collegeboard.org" target="_blank" rel="noopener"><b>Open Bluebook ↗</b></a></p></article>
+
+<h2>Every question type</h2>
+<p><b>57 original SAT-style questions, 3 for each of the 19 math skills.</b> They practise tested skills, but they are not real or predicted exam questions. For official practice use the <a href="https://satsuitequestionbank.collegeboard.org" target="_blank" rel="noopener">College Board question bank</a> and the <a href="https://bluebook.collegeboard.org" target="_blank" rel="noopener">Bluebook practice tests</a>.</p>
+<h3>Algebra</h3>
+<div class="grid">
+<article><h3>Linear equations in one variable</h3><p>Solve 5(x − 2) = 3x + 8.</p><details><summary>Show answer</summary><p>x = 9</p></details><p><b>Try another:</b> 2x + 9 = 25. What is x?</p><details><summary>Show answer</summary><p>8</p></details><p><b>Word problem:</b> A plumber charges $40 plus $30 an hour. The bill is $160. How many hours was the job?</p><details><summary>Show answer</summary><p>4</p></details></article>
+<article><h3>Linear functions</h3><p>f(x) = 4x + 7. For what x is f(x) = 31?</p><details><summary>Show answer</summary><p>x = 6</p></details><p><b>Try another:</b> f(x) = 5x − 3. What is f(4)?</p><details><summary>Show answer</summary><p>17</p></details><p><b>Word problem:</b> f is linear, f(0) = 8 and f(2) = 14. What is f(10)?</p><details><summary>Show answer</summary><p>38</p></details></article>
+<article><h3>Linear equations in two variables</h3><p>What is the slope of 3x + 4y = 12?</p><details><summary>Show answer</summary><p>−3/4</p></details><p><b>Try another:</b> What is the y-intercept of 2x + 5y = 20?</p><details><summary>Show answer</summary><p>4</p></details><p><b>Word problem:</b> 5x + 3y = 60. If y = 10, what is x?</p><details><summary>Show answer</summary><p>6</p></details></article>
+<article><h3>Systems of linear equations</h3><p>x + y = 10 and x − y = 4. What is x?</p><details><summary>Show answer</summary><p>x = 7</p></details><p><b>Try another:</b> y = 2x and x + y = 12. What is x?</p><details><summary>Show answer</summary><p>4</p></details><p><b>Word problem:</b> Pens cost $2 and notebooks $5. 12 items cost $39. How many notebooks?</p><details><summary>Show answer</summary><p>5</p></details></article>
+<article><h3>Linear inequalities</h3><p>What is the greatest integer x with 3x + 5 &lt; 26?</p><details><summary>Show answer</summary><p>6</p></details><p><b>Try another:</b> What is the smallest integer x with 4x > 18?</p><details><summary>Show answer</summary><p>5</p></details><p><b>Word problem:</b> You have $100, buy a $10 bag and books at $12 each. What is the most books you can buy?</p><details><summary>Show answer</summary><p>7</p></details></article>
+</div>
+<h3>Advanced math</h3>
+<div class="grid">
+<article><h3>Equivalent expressions</h3><p>Expand (x + 3)(x − 5).</p><details><summary>Show answer</summary><p>x² − 2x − 15</p></details><p><b>Try another:</b> Factor x² − 9.</p><details><summary>Show answer</summary><p>(x − 3)(x + 3)</p></details><p><b>Word problem:</b> 3(x + 4) = ax + 12 for all x. What is a?</p><details><summary>Show answer</summary><p>3</p></details></article>
+<article><h3>Nonlinear equations and systems</h3><p>What is the positive solution of x² = 3x + 10?</p><details><summary>Show answer</summary><p>x = 5</p></details><p><b>Try another:</b> What is the nonzero solution of x² − 5x = 0?</p><details><summary>Show answer</summary><p>5</p></details><p><b>Word problem:</b> What is the sum of the solutions of (x − 5)² = 49?</p><details><summary>Show answer</summary><p>10</p></details></article>
+<article><h3>Nonlinear functions</h3><p>P(t) = 200(3)ᵗ. What is P(2)?</p><details><summary>Show answer</summary><p>1800</p></details><p><b>Try another:</b> g(x) = x² + 1. What is g(4)?</p><details><summary>Show answer</summary><p>17</p></details><p><b>Word problem:</b> A $20,000 car loses 10% of its value each year. What is it worth after 2 years?</p><details><summary>Show answer</summary><p>$16,200</p></details></article>
+</div>
+<h3>Problem solving and data analysis</h3>
+<div class="grid">
+<article><h3>Ratios, rates and units</h3><p>A car goes 150 km in 2.5 hours. At that rate, how far in 4 hours?</p><details><summary>Show answer</summary><p>240 km</p></details><p><b>Try another:</b> 40 students are split 2 : 3. How many are in the smaller group?</p><details><summary>Show answer</summary><p>16</p></details><p><b>Word problem:</b> On a map, 1 cm is 5 km. How far is 7.5 cm?</p><details><summary>Show answer</summary><p>37.5 km</p></details></article>
+<article><h3>Percentages</h3><p>30% of a number is 45. What is the number?</p><details><summary>Show answer</summary><p>150</p></details><p><b>Try another:</b> What is 80 increased by 15%?</p><details><summary>Show answer</summary><p>92</p></details><p><b>Word problem:</b> A jacket costs $60 after a 25% discount. What was the original price?</p><details><summary>Show answer</summary><p>$80</p></details></article>
+<article><h3>One-variable data</h3><p>What is the median of 3, 9, 4, 12, 7?</p><details><summary>Show answer</summary><p>7</p></details><p><b>Try another:</b> What is the mean of 5, 9 and 13?</p><details><summary>Show answer</summary><p>9</p></details><p><b>Word problem:</b> For 2, 4, 4, 5, 40, which is larger, the mean or the median?</p><details><summary>Show answer</summary><p>The mean (11 against 4)</p></details></article>
+<article><h3>Two-variable data</h3><p>A line of best fit is y = 2.5x + 10. What does it predict at x = 8?</p><details><summary>Show answer</summary><p>30</p></details><p><b>Try another:</b> y = −3x + 50. What is y when x = 10?</p><details><summary>Show answer</summary><p>20</p></details><p><b>Word problem:</b> A line of best fit is y = 1.5x + 4. How much does predicted y rise when x rises by 4?</p><details><summary>Show answer</summary><p>6</p></details></article>
+<article><h3>Probability</h3><p>A bag has 3 red and 5 blue marbles. What is the probability of drawing red?</p><details><summary>Show answer</summary><p>3/8</p></details><p><b>Try another:</b> What is the chance of rolling an even number on a fair die?</p><details><summary>Show answer</summary><p>1/2</p></details><p><b>Word problem:</b> Of 50 students, 20 take art and 8 of those also take music. What is the chance an art student takes music?</p><details><summary>Show answer</summary><p>2/5</p></details></article>
+<article><h3>Inference and margin of error</h3><p>A random sample shows 52% support, margin of error 4%. What range is plausible for the population?</p><details><summary>Show answer</summary><p>48% to 56%</p></details><p><b>Try another:</b> 30% of a random sample said yes. Estimate the number out of 5000.</p><details><summary>Show answer</summary><p>1500</p></details><p><b>Word problem:</b> A larger random sample is used. What usually happens to the margin of error?</p><details><summary>Show answer</summary><p>It gets smaller</p></details></article>
+<article><h3>Statistical claims</h3><p>A survey asks only members of one gym about exercise. Can it describe all adults in the city?</p><details><summary>Show answer</summary><p>No. The sample was not randomly chosen from all adults in the city.</p></details><p><b>Try another:</b> Volunteers are randomly assigned to two diets. Can a difference be credited to the diet?</p><details><summary>Show answer</summary><p>Yes, for people like these volunteers.</p></details><p><b>Word problem:</b> A study observes that coffee drinkers sleep less. Does it prove coffee is the cause?</p><details><summary>Show answer</summary><p>No, it is only observational</p></details></article>
+</div>
+<h3>Geometry and trigonometry</h3>
+<div class="grid">
+<article><h3>Area and volume</h3><p>What is the volume of a cylinder with radius 3 and height 5?</p><details><summary>Show answer</summary><p>45π</p></details><p><b>Try another:</b> What is the area of an 8 by 6 rectangle?</p><details><summary>Show answer</summary><p>48</p></details><p><b>Word problem:</b> A cube has volume 64. What is its surface area?</p><details><summary>Show answer</summary><p>96</p></details></article>
+<article><h3>Lines, angles and triangles</h3><p>Two angles of a triangle are 50° and 60°. What is the third?</p><details><summary>Show answer</summary><p>70°</p></details><p><b>Try another:</b> One of two supplementary angles is 115°. What is the other?</p><details><summary>Show answer</summary><p>65°</p></details><p><b>Word problem:</b> Similar triangles have matching sides 4 and 6. A side of 10 matches what length?</p><details><summary>Show answer</summary><p>15</p></details></article>
+<article><h3>Right triangles and trigonometry</h3><p>A right triangle has legs 5 and 12. What is the sine of the angle opposite the side of length 5?</p><details><summary>Show answer</summary><p>5/13</p></details><p><b>Try another:</b> The adjacent side is 12 and the hypotenuse is 13. What is the cosine?</p><details><summary>Show answer</summary><p>12/13</p></details><p><b>Word problem:</b> In a right triangle, sin A = 3/5 and the hypotenuse is 20. How long is the side opposite A?</p><details><summary>Show answer</summary><p>12</p></details></article>
+<article><h3>Circles</h3><p>What is the radius of (x − 1)² + (y + 2)² = 49?</p><details><summary>Show answer</summary><p>7</p></details><p><b>Try another:</b> What is the center of (x + 4)² + (y − 1)² = 9?</p><details><summary>Show answer</summary><p>(−4, 1)</p></details><p><b>Word problem:</b> A circle has center (2, 3) and passes through (5, 7). What is its equation?</p><details><summary>Show answer</summary><p>(x − 2)² + (y − 3)² = 25</p></details></article>
+</div>
+
+<h2>Video solutions</h2>
+<article id="admin" hidden><h3>Add a question (only you see this)</h3>
+<label>Question <textarea id="vq" rows="3" style="width:100%;font:inherit"></textarea></label>
+<label>Picture (optional) <input id="vp" type="file" accept="image/*"></label>
+<label>Answer <input id="va" style="width:100%"></label>
+<label>Video (optional): file name on GitHub, such as question1.mp4 <input id="vu" type="text" style="width:100%"></label>
+<p><button id="add">Post question</button> <span id="vmsg" role="status"></span></p></article>
+<div id="vlist"></div>
+
+<h2>Try graphing here</h2>
+<p><a href="https://www.desmos.com/testing/cb-digital-sat/graphing" target="_blank" rel="noopener"><b>Open SAT Desmos ↗</b></a> · <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener"><b>Open regular Desmos ↗</b></a></p>
+<p>Use x, k, + − * / ^, abs() and sqrt().</p>
+<label style="color:var(--blue)">First graph: y = <input id="f" value="x^2-4"></label>
+<label style="color:var(--red)">Second graph: y = <input id="g" value="x+k"></label>
+<label>k = <output id="kv">2</output> <input id="k" type="range" min="-10" max="10" step="0.25" value="2"></label>
+<p><label>Zoom <select id="z" style="font:inherit;padding:6px"><option value="10">−10 to 10</option><option value="20">−20 to 20</option><option value="50">−50 to 50</option></select></label></p>
+<p><button data-g="x^2-4x-5|0">Zeros</button> <button data-g="x^2-2x|x+4">System</button> <button data-g="abs(2x-3)|7">Absolute value</button></p>
+<label>Value at x = <input id="tx" type="number" value="3"></label><p id="tv" aria-live="polite"></p>
+<canvas id="c" width="600" height="600" aria-label="Graph of both functions"></canvas>
+<p id="hits" aria-live="polite"></p>
+
+<h2>Timed quiz</h2>
+<p>Eight questions, eight minutes. Type a number for each.</p>
+<article><p id="q">Ready when you are.</p><p><input id="a" inputmode="decimal" aria-label="Your answer" hidden> <button id="go">Start quiz</button></p><p id="st" aria-live="polite"></p></article>
+
+<h2>Hard questions</h2>
+<p>Try each one before opening the solution.</p>
+<article><h3>1. The line y = 2x + 1 meets y = x² + 6x + c exactly once. What is c?</h3><details><summary>Show solution</summary><p>Graph both and slide <code>c</code> until they touch once: <b>c = 5</b>. Check: x² + 4x + c − 1 = 0 needs 16 − 4(c − 1) = 0.</p></details></article>
+<article><h3>2. 3x + ky = 12 and 9x + 12y = 36 have infinitely many solutions. What is k?</h3><details><summary>Show solution</summary><p>Graph both with a slider for <code>k</code> until the lines overlap: <b>k = 4</b>. The second equation is 3 times the first.</p></details></article>
+<article><h3>3. What is the radius of x² + y² − 8x + 6y = 11?</h3><details><summary>Show solution</summary><p>Type the equation as written. The circle runs from x = −2 to x = 10, so the radius is <b>6</b>.</p></details></article>
+<article><h3>4. What is the minimum value of f(x) = 2x² − 12x + 23?</h3><details><summary>Show solution</summary><p>Graph it and click the vertex (3, 5). The minimum value is <b>5</b>, the y-coordinate.</p></details></article>
+<article><h3>5. f(x) = abˣ, f(0) = 500 and f(3) = 4000. What is b?</h3><details><summary>Show solution</summary><p>Table the points (0, 500) and (3, 4000), then type <code>y_1~ab^{x_1}</code>. <b>b = 2</b>.</p></details></article>
+<article><h3>6. What is the sum of the solutions of |2x − 7| = x + 4?</h3><details><summary>Show solution</summary><p>Graph <code>y=|2x-7|</code> and <code>y=x+4</code>. They cross at x = 1 and x = 11, so the sum is <b>12</b>.</p></details></article>
+<article><h3>7. 3(x − 2) = 3x + k has infinitely many solutions. What is k?</h3><details><summary>Show step-by-step solution</summary><ol><li>Expand: 3x − 6 = 3x + k.</li><li>Both sides must match.</li></ol><p><b>Answer: −6</b></p></details></article>
+<article><h3>8. A line through (1, 4) is perpendicular to y = x/2. Where does it cross the x-axis?</h3><details><summary>Show step-by-step solution</summary><ol><li>Its slope is −2.</li><li>Its equation is y = −2x + 6.</li><li>Set y = 0.</li></ol><p><b>Answer: x = 3</b></p></details></article>
+<article><h3>9. x² − 10x + c = 0 has one solution. What is c?</h3><details><summary>Show step-by-step solution</summary><ol><li>The graph must touch the axis once.</li><li>100 − 4c = 0.</li></ol><p><b>Answer: 25</b></p></details></article>
+<article><h3>10. Six numbers have mean 15. Remove 25. What is the new mean?</h3><details><summary>Show step-by-step solution</summary><ol><li>Total is 6 × 15 = 90.</li><li>90 − 25 = 65.</li><li>65 ÷ 5.</li></ol><p><b>Answer: 13</b></p></details></article>
+<article><h3>11. 40% of a equals 60% of b. a is what percent of b?</h3><details><summary>Show step-by-step solution</summary><ol><li>0.4a = 0.6b.</li><li>a = 1.5b.</li></ol><p><b>Answer: 150%</b></p></details></article>
+
+
+<p><a href="https://www.desmos.com/testing/cb-digital-sat/graphing" target="_blank" rel="noopener">Open the SAT Desmos calculator</a> and solve along.</p>
+<article><h3>12. For what positive k does y = 2x + k touch x² + y² = 45 at exactly one point?</h3><details><summary>Show step-by-step solution</summary><ol><li>Type <code>x^2+y^2=45</code>.</li><li>Type <code>y=2x+k</code>, add the slider and set its maximum to 20.</li><li>Drag k upward until the line just touches the circle.</li></ol><p><b>Answer: k = 15</b></p></details></article>
+<article><h3>13. For how many integers b does 4x² + bx + 9 = 0 have no real solutions?</h3><details><summary>Show step-by-step solution</summary><ol><li>Type <code>y=4x^2+bx+9</code> and add the slider for b from −20 to 20.</li><li>The graph touches the x-axis at b = −12 and b = 12, and stays above it between them.</li><li>Count the integers from −11 to 11.</li></ol><p><b>Answer: 23</b></p></details></article>
+<article><h3>14. f(x) = abˣ + 3, f(0) = 8 and f(2) = 23, with b &gt; 0. What is f(4)?</h3><details><summary>Show step-by-step solution</summary><ol><li>Make a table with the points (0, 8) and (2, 23).</li><li>Type <code>y_1~ab^{x_1}+3</code> to get a = 5 and b = 2.</li><li>Type <code>5*2^4+3</code>.</li></ol><p><b>Answer: 83</b></p></details></article>
+<article><h3>15. What is the sum of all solutions of |x² − 6x| = 8?</h3><details><summary>Show step-by-step solution</summary><ol><li>Type <code>y=abs(x^2-6x)</code> and <code>y=8</code>.</li><li>Click all four intersection points.</li><li>Add their x-values. They pair up around x = 3.</li></ol><p><b>Answer: 12</b></p></details></article>
+<article><h3>16. What is the greatest y-coordinate on x² + y² − 10x + 4y = 20?</h3><details><summary>Show step-by-step solution</summary><ol><li>Type the equation exactly as written.</li><li>Find the highest point of the circle.</li><li>Read its y-coordinate.</li></ol><p><b>Answer: 5</b></p></details></article>
+<article><h3>17. For what positive k does y = kx touch y = x² + 4 once?</h3><details><summary>Show step-by-step solution</summary><ol><li>Set x² − kx + 4 = 0.</li><li>One solution means k² − 16 = 0.</li></ol><p><b>Answer: 4</b></p></details></article>
+<article><h3>18. x² − 8x + y² + 6y = k is a circle with radius 7. What is k?</h3><details><summary>Show step-by-step solution</summary><ol><li>Complete the squares: (x − 4)² + (y + 3)² = k + 25.</li><li>k + 25 = 49.</li></ol><p><b>Answer: 24</b></p></details></article>
+<article><h3>19. What is the minimum of f(x) = (x − 3)(x + 9)?</h3><details><summary>Show step-by-step solution</summary><ol><li>The zeros are 3 and −9.</li><li>The vertex is halfway: x = −3.</li><li>f(−3) = (−6)(6).</li></ol><p><b>Answer: −36</b></p></details></article>
+<article><h3>20. y = 2x + 3 and x² + y² = 18. What is the positive x-value?</h3><details><summary>Show step-by-step solution</summary><ol><li>Substitute: 5x² + 12x − 9 = 0.</li><li>Factor: (5x − 3)(x + 3) = 0.</li></ol><p><b>Answer: 0.6</b></p></details></article>
+<article><h3>21. A value is 1000(1.5)^(t/4). By what percent does it grow every 8 years?</h3><details><summary>Show step-by-step solution</summary><ol><li>8 years is two periods of 4.</li><li>1.5² = 2.25.</li></ol><p><b>Answer: 125%</b></p></details></article>
+
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function build(s){
+ const re=/\s*(sqrt|abs|\d*\.?\d+|[xk()+\-*\/^])/y;s=s.toLowerCase().trim();
+ let out='',prev='',m;
+ while(re.lastIndex<s.length){
+  if(!(m=re.exec(s)))throw 0;
+  let t=m[1];
+  if(/^([\d.xk(]|sqrt|abs)/.test(t)&&/[\d.xk)]$/.test(prev))out+='*';
+  if(t==='-'&&(!prev||/^[(+\-*\/]$/.test(prev)))out+='-1*';
+  else out+=t==='^'?'**':t==='abs'||t==='sqrt'?'Math.'+t:t;
+  prev=t;
+ }
+ return Function('x','k','return '+out);
+}
+function draw(){
+ const c=$('c').getContext('2d'),css=getComputedStyle(document.body),k=+$('k').value,R=+($('z')?.value||10),P=v=>300+v*300/R,Q=v=>300-v*300/R;
+ $('kv').textContent=k;c.clearRect(0,0,600,600);
+ let f,g;
+ try{f=build($('f').value);g=build($('g').value);f(0,k);g(0,k)}catch(e){$('hits').textContent='Check the equations: something could not be read.';return}
+ c.strokeStyle=css.color;c.globalAlpha=.15;c.lineWidth=1;c.beginPath();
+ for(let i=0;i<=600;i+=30){c.moveTo(i,0);c.lineTo(i,600);c.moveTo(0,i);c.lineTo(600,i)}c.stroke();
+ c.globalAlpha=.7;c.beginPath();c.moveTo(300,0);c.lineTo(300,600);c.moveTo(0,300);c.lineTo(600,300);c.stroke();c.globalAlpha=1;
+ [[f,'--blue'],[g,'--red']].forEach(([h,col])=>{c.strokeStyle=css.getPropertyValue(col);c.lineWidth=3;c.beginPath();let on=false;
+  for(let x=-R;x<=R;x+=R/500){const y=h(x,k);if(!isFinite(y)||Math.abs(y)>2*R){on=false;continue}on?c.lineTo(P(x),Q(y)):c.moveTo(P(x),Q(y));on=true}c.stroke()});
+ const d=x=>f(x,k)-g(x,k),found=[],add=x=>{if(Math.abs(d(x))<.001&&!found.some(v=>Math.abs(v-x)<.05))found.push(x)};
+ for(let i=-100*R;i<100*R;i++){let a=i/100,b=(i+1)/100;add(a);if(d(a)*d(b)<0){for(let n=0;n<40;n++){const h=(a+b)/2;d(a)*d(h)<=0?b=h:a=h}add(a)}}
+ c.fillStyle=css.color;found.forEach(x=>{c.beginPath();c.arc(P(x),Q(f(x,k)),6,0,7);c.fill()});
+ const r=v=>Math.round(v*100)/100||0;
+ $('hits').textContent=found.length>6?'These graphs overlap or cross many times.':found.length?'Intersections: '+found.map(x=>'('+r(x)+', '+r(f(x,k))+')').join(', '):'No intersections from x = '+(-R)+' to '+R+'.';
+}
+['f','g','k'].forEach(i=>$(i).oninput=draw);draw();
+const Q=[['What is the positive solution of x² − 5x − 14 = 0?',7],['y = x² − 4x + k touches the x-axis once. What is k?',4],['What is the slope of the line through (2, 3) and (6, 11)?',2],['A price rises 20%, then falls 20%. It is what percent of the original?',96],['What is the positive x where y = x + 2 meets y = x²?',2],['The mean of 4, 8, 15 and x is 10. What is x?',13],['If 3^(x − 1) = 81, what is x?',5],['What is the x-coordinate of the vertex of y = −(x − 6)(x + 2)?',2]];
+let n=-1,score=0,end=0,timer,missed=[];
+function show(){$('q').textContent=(n+1)+'. '+Q[n][0];$('a').value='';$('a').focus()}
+function finish(){clearInterval(timer);for(let i=n;i<Q.length;i++)missed.push(i+1);n=-1;$('a').hidden=true;$('go').textContent='Try again';$('q').textContent='You scored '+score+' out of '+Q.length+'.';$('st').textContent=missed.length?'Review questions '+missed.join(', ')+'.':'All correct.'}
+function next(){
+ if(n<0){n=score=0;missed=[];end=Date.now()+480000;$('a').hidden=false;$('go').textContent='Next';show();
+  const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('st').textContent='Time left: '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)finish()};tick();timer=setInterval(tick,500);return}
+ const v=$('a').value.trim();if(!v)return;
+ Number(v)===Q[n][1]?score++:missed.push(n+1);
+ ++n<Q.length?show():finish();
+}
+$('go').onclick=next;$('a').onkeydown=e=>{if(e.key==='Enter')next()};
+
+// Home circle: each button opens one section on its own page
+const main=document.querySelector('main'),menu=document.createElement('nav'),pages=[];
+const profile=document.getElementById('pic')?.closest('article');
+if(profile){const h=document.createElement('h2');h.textContent='My profile';main.append(h,profile)}
+[...main.querySelectorAll(':scope > h2')].forEach(h=>{const s=document.createElement('section');h.before(s);s.append(h);while(s.nextSibling&&s.nextSibling.nodeName!=='H2')s.append(s.nextSibling);pages.push(s)});
+const home=[...main.children].filter(e=>e.tagName!=='SECTION');
+const back=document.createElement('a');back.href='#home';back.className='back';back.textContent='\u2190 Home';
+pages.forEach((s,i)=>{const a=document.createElement('a');a.href='#page-'+i;a.textContent=s.querySelector('h2').textContent;a.style.setProperty('--i',i);menu.append(a)});
+menu.style.setProperty('--n',pages.length);
+main.prepend(back);main.append(menu);
+function route(){
+ const n=location.hash.startsWith('#page-')?Number(location.hash.slice(6)):-1,open=pages[n];
+ pages.forEach(s=>s.hidden=s!==open);home.forEach(e=>e.style.display=open?'none':'');
+ menu.hidden=!!open;back.hidden=!open;scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+// Open or close every solution at once
+const all=[...document.querySelectorAll('details')];
+if(all.length){const b=document.createElement('button');b.textContent='Show all solutions';
+ b.onclick=()=>{const open=b.textContent.startsWith('Show');all.forEach(d=>d.open=open);b.textContent=(open?'Hide':'Show')+' all solutions'};
+ all[0].closest('article').before(b)}
+</script>
+<script>
+(()=>{
+const main=document.querySelector('main'),menu=main.querySelector(':scope > nav');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dash=document.createElement('div');dash.className='dash';
+dash.innerHTML='<div><b id="days">\u2013</b><span>days until your SAT</span><strong id="clock"></strong><input id="date" type="date" aria-label="Your SAT date"></div><div><b id="done">0</b><span>skills learned</span><progress id="bar" value="0" aria-label="Skills learned"></progress></div><div><b>?</b><span>not sure where to start</span><button id="rand">Random question</button></div>';
+menu.before(dash);
+const q=id=>dash.querySelector('#'+id);
+function count(){
+ const v=q('date').value,left=v?Math.max(0,Math.floor((new Date(v+'T08:00')-Date.now())/1000)):null,two=n=>String(n).padStart(2,'0');
+ q('days').textContent=left===null?'\u2013':Math.floor(left/86400);
+ q('clock').textContent=left===null?'':Math.floor(left/3600)%24+' h '+two(Math.floor(left/60)%60)+' min '+two(left%60)+' s';
+}
+setInterval(count,1000);
+q('date').value=load('satDate','');q('date').onchange=()=>{save('satDate',q('date').value);count()};count();
+const page=[...main.querySelectorAll('section')].find(s=>s.querySelector('h2').textContent==='Every question type');
+const cards=[...page.querySelectorAll('article')];
+let learned=load('satLearned',[]);
+const update=()=>{const n=cards.filter(c=>learned.includes(c.querySelector('h3').textContent)).length;q('done').textContent=n+'/'+cards.length;q('bar').max=cards.length;q('bar').value=n};
+cards.forEach(c=>{
+ const name=c.querySelector('h3').textContent,l=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.checked=learned.includes(name);l.append(box,' I\u2019ve got this');c.append(l);
+ box.onchange=()=>{learned=learned.filter(x=>x!==name);if(box.checked)learned.push(name);save('satLearned',learned);update()};
+});
+update();
+q('rand').onclick=()=>{
+ const left=cards.filter(c=>!c.querySelector('input').checked),pool=left.length?left:cards,c=pool[Math.floor(Math.random()*pool.length)];
+ location.hash='page-'+[...main.querySelectorAll('section')].indexOf(page);
+ setTimeout(()=>{c.scrollIntoView({block:'center'});c.classList.add('pick');setTimeout(()=>c.classList.remove('pick'),2500)},50);
+};
+const vis=()=>dash.hidden=menu.hidden;addEventListener('hashchange',vis);vis();
+})();
+</script>
+<script>
+(()=>{
+const menu=document.querySelector('main > nav'),links=[...menu.querySelectorAll('a')];
+const groups=[['1. Learn',['All four topic areas','Lessons with examples','SAT formulas','Desmos functions to know']],
+['2. Practice',['Official SAT practice','Question bank','Every question type','Hard questions','Video solutions','Timed quiz']],
+['3. More',['Try graphing here','My profile']]];
+for(const [title,names] of groups){
+ const h=document.createElement('h3'),row=document.createElement('div');h.textContent=title;row.className='row';
+ names.forEach(n=>{const a=links.find(x=>x.textContent===n);if(a)row.append(a)});
+ if(row.children.length)menu.append(h,row);
+}
+})();
+</script>
+<script>
+// Each Desmos card shows desmos-1.mp4 ... desmos-12.mp4 once that file is on GitHub
+function fileVideo(name){
+ const box=document.createElement('div'),v=document.createElement('video'),a=document.createElement('a');
+ v.controls=true;v.preload='metadata';v.src=name;v.style.width='100%';
+ a.href=name;a.download=name;a.textContent='⬇ Download video';a.className='dl';
+ box.append(v,a);return box;
+}
+[...document.querySelectorAll('h2')].find(h=>h.textContent==='Desmos functions to know').parentElement.querySelectorAll('.grid article').forEach((card,i)=>{
+ const box=fileVideo('desmos-'+(i+1)+'.mp4');box.hidden=true;
+ box.querySelector('video').onloadedmetadata=()=>box.hidden=false;card.append(box);
+});
+</script>
+<script>
+(()=>{
+const M=n=>String(n).replace('-','−'),term=(c,t)=>c?(c<0?' − ':' + ')+(Math.abs(c)===1&&t?'':Math.abs(c))+t:'';
+const gcd=(x,y)=>y?gcd(y,x%y):x,frac=(n,d)=>n/gcd(n,d)+'/'+d/gcd(n,d);
+const T=[
+['Linear equations',(a,b)=>[`Solve ${a}x + ${b} = ${a*(b+3)+b}.`,b+3]],
+['Linear functions',(a,b)=>[`f(x) = ${a}x + ${b}. For what x is f(x) = ${a*(b+2)+b}?`,b+2]],
+['Slope',(a,b)=>[`What is the slope of ${a}x + ${b+7}y = 12?`,'−'+frac(a,b+7)]],
+['Systems',(a,b)=>[`x + y = ${b+10+a} and x − y = ${b+10-a}. What is x?`,b+10]],
+['Inequalities',(a,b)=>[`What is the greatest integer x with ${a}x + ${b} < ${a*(b+4)+b}?`,b+3]],
+['Equivalent expressions',(a,b)=>[`Expand (x + ${a})(x − ${b+7}).`,'x²'+term(a-b-7,'x')+term(-a*(b+7),'')]],
+['Quadratic equations',(a,b)=>[`What is the positive solution of x²${term(a-b-1,'x')}${term(-a*(b+1),'')} = 0?`,b+1]],
+['Exponential functions',(a,b)=>[`P(t) = ${10*b}(${a})ᵗ. What is P(2)?`,10*b*a*a]],
+['Rates',(a,b)=>[`A car travels ${2*(40+5*a)} km in 2 hours. At that rate, how many km in ${b+2} hours?`,(40+5*a)*(b+2)]],
+['Percentages',(a,b)=>[`${10*a}% of a number is ${2*a*b}. What is the number?`,20*b]],
+['Median',(a,b)=>[`Find the median of ${[b+3*a+1,b,b+2*a,b+5*a,b+a].join(', ')}.`,b+2*a]],
+['Line of best fit',(a,b)=>[`A line of best fit is y = ${a}x + ${b}. What does it predict at x = 10?`,10*a+b]],
+['Probability',(a,b)=>[`A bag has ${a} red and ${b+7} blue marbles. What is the probability of drawing red?`,frac(a,a+b+7)]],
+['Margin of error',(a,b)=>[`A random sample shows ${20+10*a}% support with a ${b}% margin of error. What range is plausible?`,`${20+10*a-b}% to ${20+10*a+b}%`]],
+['Estimating from samples',(a,b)=>[`In a random sample of 100 people, ${10*a} said yes. Estimate how many of ${1000*b} people would say yes.`,100*a*b]],
+['Volume',(a,b)=>[`What is the volume of a cylinder with radius ${a} and height ${b}?`,a*a*b+'π']],
+['Triangle angles',(a,b)=>[`Two angles of a triangle are ${30+5*a}° and ${40+3*b}°. What is the third?`,110-5*a-3*b+'°']],
+['Right triangles',(a,b)=>{const [p,q,r]=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]][a-2];return[`A right triangle has legs ${p*b} and ${q*b}. What is the hypotenuse?`,r*b]}],
+['Circles',(a,b)=>[`What is the radius of (x − ${a})² + (y + ${b})² = ${(a+b)**2}?`,a+b]],
+['No-solution systems',(a,b)=>[`${a}x + ${b}y = 7 and kx + ${a*b}y = 9 have no solution. What is k?`,a*a]],
+['Tangent lines',(a,b)=>[`y = x² + ${2*a}x + c meets y = 2x + ${b} at exactly one point. What is c?`,b+(a-1)**2]],
+['Minimum values',(a,b)=>[`What is the minimum value of f(x) = 2x² − ${4*a}x + ${2*a*a+b}?`,b]],
+['Absolute value',(a,b)=>[`What is the product of the solutions of |x − ${a}| = ${b+7}?`,a*a-(b+7)**2]],
+['Successive percents',(a,b)=>[`A price rises ${10*a}%, then falls ${5*b}%. The final price is what percent of the original?`,(100+10*a)*(100-5*b)/100+'%']],
+['Missing values',(a,b)=>[`The mean of ${a+3} numbers is 20. One more number raises the mean to ${20+b}. What is that number?`,20+b*(a+4)]],
+['Completing the square',(a,b)=>[`What is the radius of x² + y² − ${2*a}x + ${2*b}y = ${2*a*b}?`,a+b]],
+['Exponential models',(a,b)=>[`f(x) = kn^x with n > 0, f(1) = ${10*b*a} and f(3) = ${10*b*a**3}. What is f(0)?`,10*b]]];
+// Plain steps for each question type, in the same order as the topics
+const g2=(x,y)=>y?g2(y,x%y):x,fr=(n,d)=>n/g2(n,d)+'/'+d/g2(n,d),eq=(a,b,x)=>[`Start with ${a}x + ${b} = ${a*x+b}`,`Subtract ${b} from both sides: ${a}x = ${a*x}`,`Divide both sides by ${a}: x = ${x}`];
+const S=[
+(a,b)=>eq(a,b,b+3),
+(a,b)=>eq(a,b,b+2),
+(a,b)=>[`Get y alone: ${b+7}y = −${a}x + 12`,`Divide everything by ${b+7}`,`The slope is the number in front of x: −${fr(a,b+7)}`],
+(a,b)=>[`Add the two equations, so y cancels: 2x = ${2*(b+10)}`,`Divide by 2: x = ${b+10}`],
+(a,b)=>[`Subtract ${b}: ${a}x < ${a*(b+4)}`,`Divide by ${a}: x < ${b+4}`,`The greatest whole number below ${b+4} is ${b+3}`],
+(a,b)=>[`x times each term: x² − ${b+7}x`,`${a} times each term: ${a}x − ${a*(b+7)}`,`Add the x terms: −${b+7}x + ${a}x`,`Put all the parts together for the answer`],
+(a,b)=>[`Find two numbers that multiply to −${a*(b+1)} and add to ${a-b-1}: they are ${a} and −${b+1}`,`Write (x + ${a})(x − ${b+1}) = 0`,`The positive solution is x = ${b+1}`],
+(a,b)=>[`Put 2 in place of t: ${10*b} × ${a}²`,`${a}² = ${a*a}`,`${10*b} × ${a*a} = ${10*b*a*a}`],
+(a,b)=>[`Speed: ${2*(40+5*a)} ÷ 2 = ${40+5*a} km each hour`,`Distance: ${40+5*a} × ${b+2} = ${(40+5*a)*(b+2)} km`],
+(a,b)=>[`${10*a}% is ${a/10} as a decimal`,`So ${a/10} × number = ${2*a*b}`,`${2*a*b} ÷ ${a/10} = ${20*b}`],
+(a,b)=>[`Put the numbers in order: ${[b,b+a,b+2*a,b+3*a+1,b+5*a].join(', ')}`,`The middle (third) number is ${b+2*a}`],
+(a,b)=>[`Put 10 in place of x: ${a} × 10 + ${b}`,`The result is ${10*a+b}`],
+(a,b)=>[`Count all the marbles: ${a} + ${b+7} = ${a+b+7}`,`Probability = red ÷ all = ${fr(a,a+b+7)}`],
+(a,b)=>[`Lowest: ${20+10*a} − ${b} = ${20+10*a-b}%`,`Highest: ${20+10*a} + ${b} = ${20+10*a+b}%`],
+(a,b)=>[`${10*a} out of 100 is ${a/10}`,`${a/10} × ${1000*b} = ${100*a*b}`],
+(a,b)=>[`Volume of a cylinder = π × radius² × height`,`π × ${a*a} × ${b} = ${a*a*b}π`],
+(a,b)=>[`The three angles add to 180°`,`Add the two you know: ${30+5*a} + ${40+3*b} = ${70+5*a+3*b}`,`180 − ${70+5*a+3*b} = ${110-5*a-3*b}°`],
+(a,b)=>{const [p,q,r]=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]][a-2];return[`Use leg² + leg² = hypotenuse²`,`${(p*b)**2} + ${(q*b)**2} = ${(r*b)**2}`,`Take the square root: ${r*b}`]},
+(a,b)=>[`A circle equation ends with radius²`,`Here radius² = ${(a+b)**2}`,`Take the square root: ${a+b}`],
+(a,b)=>[`No solution means the lines are parallel`,`Multiply the first equation by ${a}: ${a*a}x + ${a*b}y = ${7*a}`,`The y parts now match, so the x parts must match: k = ${a*a}`],
+(a,b)=>[`Set them equal: x² + ${2*a-2}x + c − ${b} = 0`,`One meeting point means b² − 4ac = 0`,`${(2*a-2)**2} − 4(c − ${b}) = 0`,`So c = ${b+(a-1)**2}`],
+(a,b)=>[`The lowest point is at x = ${4*a} ÷ 4 = ${a}`,`Put x = ${a} into the function`,`The result is ${b}`],
+(a,b)=>[`Inside can be ${b+7} or −${b+7}`,`So x = ${a+b+7} or x = ${a-b-7}`.replace('-','−'),`Multiply them: ${a*a-(b+7)**2}`.replace('-','−')],
+(a,b)=>[`Pretend the first price is 100`,`After the rise: ${100+10*a}`,`After the fall keep ${100-5*b}%: ${100+10*a} × ${(100-5*b)/100}`,`The result is ${(100+10*a)*(100-5*b)/100}%`],
+(a,b)=>[`Old total: ${a+3} × 20 = ${20*(a+3)}`,`New total: ${a+4} × ${20+b} = ${(a+4)*(20+b)}`,`New number: ${(a+4)*(20+b)} − ${20*(a+3)} = ${20+b*(a+4)}`],
+(a,b)=>[`Add ${a*a} and ${b*b} to both sides`,`(x − ${a})² + (y + ${b})² = ${(a+b)**2}`,`Take the square root: ${a+b}`],
+(a,b)=>[`Divide f(3) by f(1): n² = ${a*a}, so n = ${a}`,`Then k = ${10*b*a} ÷ ${a} = ${10*b}`,`f(0) = k = ${10*b}`]];
+const TOTAL=T.length*60;
+function question(i){const k=Math.floor(i/T.length),[topic,make]=T[i%T.length],[q,ans]=make(2+k%6,1+Math.floor(k/6));return{topic,q,ans:M(ans),steps:S[i%T.length](2+k%6,1+Math.floor(k/6))}}
+const EASY=['Linear equations','Linear functions','Rates','Median','Line of best fit','Triangle angles','Probability','Volume','Right triangles'];
+const level=t=>t>=19?'Hard':EASY.includes(T[t][0])?'Easy':'Medium';
+const el=id=>document.getElementById(id);let pos=0,list=[];
+['All topics',...T.map(t=>t[0])].forEach(n=>el('bt').add(new Option(n)));
+function show(){const x=question(list[pos]);el('bn').textContent='Question '+(pos+1)+' of '+list.length+' · '+x.topic+' · '+level(list[pos]%T.length);el('bq').textContent=x.q;el('ba').textContent=x.ans;el('bd').open=false;el('bd').dataset.steps=JSON.stringify(x.steps)}
+function pick(){const t=el('bt').selectedIndex-1;list=[...Array(TOTAL).keys()].filter(i=>(t<0||i%T.length===t)&&(el('bl').selectedIndex===0||level(i%T.length)===el('bl').value));pos=0;show()}
+const go=n=>{pos=(n+list.length)%list.length;show()};
+el('bt').onchange=()=>{el('bl').selectedIndex=0;pick()};el('bl').onchange=()=>{el('bt').selectedIndex=0;pick()};el('bp').onclick=()=>go(pos-1);el('bx').onclick=()=>go(pos+1);el('br').onclick=()=>go(Math.floor(Math.random()*list.length));pick();
+})();
+</script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+function value(){try{const x=+el('tx').value,k=+el('k').value,r=v=>Math.round(v*1000)/1000;el('tv').textContent='First graph: '+r(build(el('f').value)(x,k))+' · Second graph: '+r(build(el('g').value)(x,k))}catch(e){el('tv').textContent='Check the equations.'}}
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{[el('f').value,el('g').value]=b.dataset.g.split('|');draw();value()});
+el('z').onchange=draw;['tx','f','g','k'].forEach(i=>el(i).addEventListener('input',value));value();
+})();
+</script>
+<script>
+(()=>{
+const box=document.getElementById('fx'),cards=[...box.querySelectorAll('.topic')],bar=document.createElement('p');bar.className='chips';
+cards.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.querySelector('h3').textContent;
+ b.onclick=()=>{cards.forEach(x=>x.hidden=x!==c);[...bar.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};bar.append(b)});
+box.before(bar);bar.firstChild.click();
+})();
+</script>
+<script>
+(()=>{
+const P=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/>`,R=d=>`<path d="${d}" fill="none" stroke="#d9480f" stroke-width="3"/>`,
+t=(x,y,s)=>`<text x="${x}" y="${y}" font-size="12" fill="currentColor" text-anchor="middle">${s}</text>`,
+dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="#d9480f"/>`,
+O=(x,y,rx,ry=rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="currentColor" stroke-width="2"/>`,
+axes=P('M20 115H185M30 120V10'),
+line=(a,b)=>axes+R('M50 90L150 30')+dot(50,90)+dot(150,30)+t(65,104,a)+t(145,20,b),
+right=(a,b,c)=>P('M40 100H160V25Z M148 100V88H160')+t(100,115,a)+t(176,66,b)+t(85,55,c);
+const pics={
+'Find the slope from two points':line('(1, 2)','(3, 8)')+P('M50 90H150V30')+t(100,86,'run 2')+t(170,65,'rise 6'),
+'Middle of two points':line('(2, 4)','(6, 10)')+dot(100,60)+t(128,68,'(4, 7)'),
+'Distance between two points':line('(0, 0)','(3, 4)')+t(88,52,'5'),
+'Find the turning point':axes+R('M55 20Q110 180 165 20')+dot(110,100)+t(110,88,'x = 4'),
+'Rectangle area':P('M45 30H155V95H45Z')+t(100,112,'5')+t(34,66,'3'),
+'Triangle area':P('M30 100H170L120 25Z')+R('M120 25V100')+t(100,115,'b = 10')+t(140,75,'h = 4'),
+'Circle area and circumference':O(100,60,48)+R('M100 60H148')+dot(100,60)+t(124,52,'r = 3'),
+'Box volume':P('M45 45H125V100H45Z M45 45L75 20H155L125 45 M155 20V75L125 100')+t(85,115,'4')+t(34,75,'2')+t(150,100,'3'),
+'Cylinder volume':O(100,25,45,12)+P('M55 25V95C55 112 145 112 145 95V25')+R('M100 25H145')+t(123,21,'r = 2')+t(165,65,'h = 5'),
+'Cone volume':O(100,95,50,14)+P('M50 95L100 15L150 95')+R('M100 15V95H150')+t(84,66,'h = 4')+t(125,90,'r = 3'),
+'Sphere volume':O(100,60,48)+O(100,60,48,14)+R('M100 60H148')+t(124,54,'r = 3'),
+'Angles of a triangle':P('M30 100H170L125 20Z')+t(55,95,'40°')+t(145,95,'60°')+t(123,45,'80°'),
+'Pythagorean theorem':right('a = 12','b = 5','c = 13'),
+'45-45-90 triangle':P('M55 105H145V15Z')+t(100,118,'4')+t(157,64,'4')+t(82,55,'4√2'),
+'30-60-90 triangle':right('5√3','5','10')+t(75,96,'30°')+t(146,48,'60°'),
+'Sine, cosine and tangent':right('adjacent 4','3','hyp 5')+t(70,96,'A'),
+'Circle equation':O(100,60,48)+dot(100,60)+R('M100 60H148')+t(100,78,'(1, −2)')+t(124,52,'r = 4'),
+'Arc length':P('M60 100H140M60 100V20')+R('M60 20A80 80 0 0 1 140 100')+t(100,115,'r = 4')+t(78,88,'90°')};
+document.querySelectorAll('#fx .fm').forEach(card=>{
+ const name=card.querySelector('h4').textContent;
+ if(pics[name])card.querySelector('.big').insertAdjacentHTML('afterend',`<svg class="pic" viewBox="0 0 200 122" role="img" aria-label="Picture for ${name}">${pics[name]}</svg>`);
+ [...card.querySelectorAll('p')].forEach(p=>{
+  const m=p.innerHTML.match(/^<b>(Easy|Hard):<\/b> (.*): (.*)$/);
+  if(m){p.className=m[1].toLowerCase();const how=p.nextElementSibling,box=document.createElement('div');box.className=p.className;p.removeAttribute('class');p.innerHTML=`<b>${m[1]}</b><br>Question: ${m[2]}`;p.before(box);box.append(p,how);box.insertAdjacentHTML('beforeend',`<p>Answer: <b>${m[3]}</b></p>`)}
+ });
+});
+})();
+</script>
+<script>
+// Home "Random question" button opens the question bank on a random question
+document.getElementById('rand').onclick=()=>{
+ const i=[...document.querySelectorAll('main section')].findIndex(s=>s.querySelector('h2').textContent==='Question bank');
+ location.hash='page-'+i;document.getElementById('br').click();
+};
+</script>
+<script>
+(()=>{
+// Draws a graph: functions f(x), or circles given as [h, k, r]
+function plot(items,[x0,x1],[y0,y1]){
+ const X=x=>(x-x0)/(x1-x0)*240,Y=y=>240-(y-y0)/(y1-y0)*240,col=['#4f6bed','#e8590c'];
+ let out=`<path d="M0 ${Y(0)}H240M${X(0)} 0V240" stroke="currentColor" opacity=".6" fill="none"/>`;
+ items.forEach((f,i)=>{
+  if(Array.isArray(f)){const[h,k,r]=f;out+=`<ellipse cx="${X(h)}" cy="${Y(k)}" rx="${r/(x1-x0)*240}" ry="${r/(y1-y0)*240}" fill="none" stroke="${col[i]}" stroke-width="3"/>`;return}
+  let d='',on=false;for(let n=0;n<=240;n++){const y=f(x0+n/240*(x1-x0));if(y<y0||y>y1){on=false;continue}d+=(on?'L':'M')+n+' '+Y(y).toFixed(1);on=true}
+  out+=`<path d="${d}" fill="none" stroke="${col[i]}" stroke-width="3"/>`;
+ });
+ return `<svg class="plot" viewBox="0 0 240 240" role="img" aria-label="Graph for this question">${out}<text x="4" y="236" font-size="10" fill="currentColor">x: ${x0} to ${x1}, y: ${y0} to ${y1}</text></svg>`;
+}
+const G={'Hard questions':{
+1:[[x=>x*x+6*x+5,x=>2*x+1],[-7,3],[-8,8]],2:[[x=>(12-3*x)/4],[-2,8],[-2,8]],3:[[[4,-3,6]],[-4,12],[-11,5]],4:[[x=>2*x*x-12*x+23],[-1,7],[0,30]],5:[[x=>500*2**x],[-1,4],[0,8000]],6:[[x=>Math.abs(2*x-7),x=>x+4],[-2,13],[-1,17]],
+8:[[x=>-2*x+6,x=>x/2],[-2,8],[-3,7]],9:[[x=>(x-5)**2],[0,10],[-2,20]],
+
+12:[[[0,0,Math.sqrt(45)],x=>2*x+15],[-16,16],[-12,20]],13:[[x=>4*x*x+12*x+9],[-5,2],[-2,20]],14:[[x=>5*2**x+3],[-3,5],[0,90]],15:[[x=>Math.abs(x*x-6*x),x=>8],[-2,8],[-2,18]],16:[[[5,-2,7]],[-5,15],[-12,8]],
+17:[[x=>x*x+4,x=>4*x],[-2,6],[-4,24]],18:[[[4,-3,7]],[-6,14],[-13,7]],19:[[x=>(x-3)*(x+9)],[-12,6],[-40,20]],20:[[x=>2*x+3,x=>Math.sqrt(18-x*x)],[-6,6],[-6,6]],21:[[x=>1000*1.5**(x/4)],[0,16],[0,6000]]}};
+document.querySelectorAll('main section').forEach(sec=>{
+ const set=G[sec.querySelector('h2').textContent];if(!set)return;
+ sec.querySelectorAll('article').forEach((a,i)=>{if(set[i+1])a.querySelector('h3').insertAdjacentHTML('afterend',plot(...set[i+1]))});
+});
+// Pictures for the sample questions
+const S={'Linear functions':[[x=>4*x+7],[-2,8],[0,40]],'Systems of linear equations':[[x=>10-x,x=>x-4],[0,10],[-4,10]],'Nonlinear equations and systems':[[x=>x*x-3*x-10],[-4,7],[-14,12]],'Nonlinear functions':[[x=>200*3**x],[-1,3],[0,3000]],'Two-variable data':[[x=>2.5*x+10],[0,12],[0,45]],'Circles':[[[1,-2,7]],[-9,11],[-12,8]]};
+const tri='<svg class="plot" viewBox="0 0 240 140" role="img" aria-label="Triangle"><path d="M30 120H200L120 20Z" fill="none" stroke="#4f6bed" stroke-width="3"/><g fill="currentColor" font-size="14"><text x="48" y="112">50°</text><text x="160" y="112">60°</text><text x="112" y="52">?</text></g></svg>';
+document.querySelectorAll('main article').forEach(a=>{const n=a.querySelector('h3')?.textContent;
+ if(!a.closest('section')?.querySelector('h2').textContent.startsWith('Every'))return;
+ if(S[n])a.querySelector('h3').insertAdjacentHTML('afterend',plot(...S[n]));
+ if(n==='Lines, angles and triangles')a.querySelector('h3').insertAdjacentHTML('afterend',tri);
+});
+})();
+</script>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/12.0.0/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const A=await import(V+'auth.js'),F=await import(V+'firestore.js');
+// Paste your own settings from the Firebase console here
+const app=initializeApp({apiKey:'AIzaSyDAOJj8MmWAD_7qyIEwnCyFHHWuUfln0qw',authDomain:'sat-math-47842.firebaseapp.com',projectId:'sat-math-47842',appId:'1:163937729859:web:2815646888609f1dd583f6'});
+const auth=A.getAuth(app),db=F.getFirestore(app),el=id=>document.getElementById(id);
+// Remember the sign-in on this device until Sign out is pressed
+await A.setPersistence(auth,A.browserLocalPersistence).catch(()=>{});
+let photo='';
+const login=p=>A.signInWithPopup(auth,p).catch(e=>el('err').textContent='Sign-in failed: '+e.code);
+el('gg').onclick=()=>login(new A.GoogleAuthProvider());
+el('ap').onclick=()=>login(new A.OAuthProvider('apple.com'));
+el('out').onclick=()=>A.signOut(auth).then(()=>location.reload());
+const ref=()=>F.doc(db,'users',auth.currentUser.uid);
+A.onAuthStateChanged(auth,async u=>{
+ el('wait').hidden=true;el('gate').hidden=!!u;document.querySelector('main').hidden=!u;
+ if(!u)return;
+ let d={};
+ try{d=(await F.getDoc(ref())).data()||{}}catch(e){el('msg').textContent='Could not load your profile.';el('save').disabled=true}
+ el('nm').value=d.name||u.displayName||'';
+ photo=d.photo||u.photoURL||'';
+ if(photo)el('pic').src=photo;
+});
+el('file').onchange=async e=>{
+ try{
+  const img=await createImageBitmap(e.target.files[0]),c=document.createElement('canvas'),m=Math.min(img.width,img.height);
+  c.width=c.height=128;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);
+  el('pic').src=photo=c.toDataURL('image/jpeg',.8);
+ }catch(x){el('msg').textContent='That picture could not be read.'}
+};
+el('save').onclick=()=>F.setDoc(ref(),{name:el('nm').value,photo}).then(()=>el('msg').textContent='Saved.',()=>el('msg').textContent='Save failed.');
+
+// User counts: each signed-in user saves only the time of their last visit
+let stop,beat,tick;
+A.onAuthStateChanged(auth,u=>{
+ stop?.();clearInterval(beat);clearInterval(tick);
+ const dash=document.querySelector('.dash');
+ if(!u||!dash)return;
+ if(!el('week'))dash.insertAdjacentHTML('beforeend','<div><b id="week">…</b><span>users in the last 7 days</span></div><div><b id="month">…</b><span>users in the last 30 days</span></div>');
+ const DAY=864e5,mine=F.doc(db,'activity',u.uid);
+ const visit=()=>F.setDoc(mine,{lastSeen:F.serverTimestamp()}).catch(()=>{});
+ visit();beat=setInterval(visit,36e5);
+ let times=null;
+ const paint=()=>{if(!times)return;const n=d=>times.filter(t=>t>=Date.now()-d*DAY).length;el('week').textContent=n(7);el('month').textContent=n(30)};
+ stop=F.onSnapshot(F.query(F.collection(db,'activity'),F.where('lastSeen','>=',new Date(Date.now()-30*DAY))),
+  snap=>{times=snap.docs.map(d=>d.data({serverTimestamps:'estimate'}).lastSeen.toMillis());paint()},
+  ()=>{el('week').textContent=el('month').textContent='–'});
+ tick=setInterval(paint,1000);
+});
+
+// Change this to the Google email you sign in with
+const OWNER='shokirovasadbek965@gmail.com';
+const driveId=u=>(u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/)||[])[1];
+const videoNode=v=>{
+ if(/^[\w-]+\.(mp4|webm)$/i.test(v))return fileVideo(v);
+ const d=driveId(v),yt=/^[\w-]{11}$/.test(v);
+ if(!d&&!yt)return make('a',{href:/^https:\/\//.test(v)?v:'#',textContent:'Open the video',target:'_blank',rel:'noopener'});
+ const f=make('iframe',{src:yt?'https://www.youtube-nocookie.com/embed/'+v:'https://drive.google.com/file/d/'+d+'/preview',title:'Desmos solution video',allowFullscreen:true,loading:'lazy'});
+ f.style.cssText='width:100%;aspect-ratio:16/9;border:0';return f;
+};
+const questions=()=>F.collection(db,'questions');
+const make=(tag,props)=>Object.assign(document.createElement(tag),props);
+const ytId=u=>(u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+async function loadVideos(owner){
+ const list=el('vlist');
+ try{
+  const snap=await F.getDocs(F.query(questions(),F.orderBy('created','desc')));
+  list.replaceChildren();
+  if(snap.empty)list.textContent='No video solutions yet.';
+  snap.forEach(doc=>{
+   const {text,video,answer,image}=doc.data(),card=make('article',{});
+   const q=make('p',{textContent:text});q.style.whiteSpace='pre-wrap';
+   const d=make('details',{}),f=video?videoNode(video):'';
+   d.append(make('summary',{textContent:'Show answer and solution'}),make('p',{textContent:answer?'Answer: '+answer:''}),f);card.append(q,d);
+   if(image){const im=make('img',{src:image,alt:'Picture for this question'});im.style.cssText='display:block;max-width:100%;height:auto;border-radius:12px';q.after(im)}
+   if(owner)card.append(make('button',{textContent:'Delete',onclick:async()=>{
+     try{await F.deleteDoc(doc.ref);loadVideos(owner)}catch(e){el('vmsg').textContent='Delete failed.'}}}));
+   list.append(card);
+  });
+ }catch(e){list.textContent='Could not load the videos.'}
+}
+A.onAuthStateChanged(auth,u=>{
+ if(!u)return;
+ const owner=u.email===OWNER&&u.emailVerified;
+ el('admin').hidden=!owner;loadVideos(owner);
+});
+// Shrink the chosen picture so it fits inside one database record
+async function picture(){
+ const file=el('vp').files[0];if(!file)return '';
+ const img=await createImageBitmap(file),k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');
+ c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.8);
+}
+el('add').onclick=async()=>{
+ const text=el('vq').value.trim(),link=el('vu').value.trim(),video=/^[\w-]+\.(mp4|webm)$/i.test(link)?link:'',answer=el('va').value.trim();
+ let image='';
+ try{image=await picture()}catch(e){el('vmsg').textContent='That picture could not be read.';return}
+ if(image.length>900000){el('vmsg').textContent='That picture is too large. Try a smaller one.';return}
+ if((!text&&!image)||!answer||(link&&!video)){el('vmsg').textContent='Add a question or picture and an answer. A video name must look like question1.mp4';return}
+ try{await F.addDoc(questions(),{text,answer,video,image,created:F.serverTimestamp()});el('vq').value=el('va').value=el('vu').value=el('vp').value='';el('vmsg').textContent='Posted.';loadVideos(true)}
+ catch(e){el('vmsg').textContent='Post failed. Check your database rules.'}
+};
+</script>
+<script>
+(()=>{
+const clean=t=>t.toLowerCase().replace(/−/g,'-').replace(/<=|=</g,'≤').replace(/>=|=>/g,'≥').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/\^2/g,'²').replace(/\s+/g,'');
+function grade(typed,key){
+ const a=clean(typed),k=clean(key);
+ if(k.includes('²'))return a===k;
+ const nums=s=>(s.replace(/±([\d.]+)/g,'$1,-$1').match(/-?(\d*\.)?\d+(\/\d+)?/g)||[]).map(n=>{const [p,q]=n.split('/');return q?p/q:+p});
+ const sign=(k.match(/[<>≤≥]/)||[])[0];
+ if(sign&&!a.includes(sign))return false;
+ let x=nums(a),y=nums(k);
+ if(k.includes('or')){const sort=l=>l.sort((m,n)=>m-n);x=sort(x);y=sort(y)}
+ return x.length===y.length&&y.every((v,i)=>Math.abs(v-x[i])<=(k.includes('about')?.05:.001));
+}
+if(typeof window!=='undefined')window.grade=grade;
+if(typeof document==='undefined'){module.exports=grade;return}
+document.querySelectorAll('.try').forEach(box=>{
+ const key=box.querySelector('details b').textContent.replace('Answer: ','');
+ const row=document.createElement('div'),input=document.createElement('input'),btn=document.createElement('button'),out=document.createElement('p');
+ row.className='reply';input.placeholder='Type your answer';input.setAttribute('aria-label','Your answer');btn.textContent='Check';out.setAttribute('role','status');
+ const check=()=>{if(!input.value.trim())return;const ok=grade(input.value,key);out.textContent=ok?'✓ Correct!':'✗ Not yet. Try again, or see the steps.';out.className=ok?'right':'wrong';help.hidden=ok;sol.open=false;help.textContent='Show step-by-step solution'};
+ btn.onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};input.oninput=()=>{out.textContent='';help.hidden=true};
+ const sol=box.querySelector('details'),help=document.createElement('button');help.textContent='Show step-by-step solution';help.className='help';help.hidden=true;
+ help.onclick=()=>sol.open=!sol.open;
+ sol.addEventListener('toggle',()=>help.textContent=(sol.open?'Hide':'Show')+' step-by-step solution');
+ row.append(input,btn);sol.before(row,out,help);
+});
+})();
+</script>
+<script>
+// Icons for the home menu
+(()=>{const I={'All four topic areas':'🧭','Lessons with examples':'📘','SAT formulas':'📐','Desmos functions to know':'📈','Official SAT practice':'🎓','Question bank':'🗂️','Every question type':'🧩','Hard questions':'💡','Video solutions':'🎬','Timed quiz':'⏱️','Try graphing here':'✏️','My profile':'👤'};
+document.querySelectorAll('.row a').forEach(a=>a.dataset.icon=I[a.textContent]||'⭐')})();
+</script>
+<script>
+// Answer box for the question bank, used by the Random question button
+(()=>{
+const el=id=>document.getElementById(id),bd=el('bd');
+const row=document.createElement('div'),input=document.createElement('input'),btn=document.createElement('button'),out=document.createElement('p');
+row.className='reply';input.placeholder='Type your answer';input.setAttribute('aria-label','Your answer');btn.textContent='Check';out.setAttribute('role','status');
+const check=()=>{let v=input.value.trim();if(!v)return;const key=el('ba').textContent;
+ if(key.includes(' to '))v=v.replace(/(\d%?)\s*[-−–]/g,'$1 to ');
+ const ok=window.grade(v,key);out.textContent=ok?'✓ Correct!':'✗ Not yet. Try again, or see the steps.';out.className=ok?'right':'wrong'};
+const help=document.createElement('button'),list=document.createElement('ol');
+const hide=()=>{list.hidden=true;help.textContent='Show step-by-step solution'};
+help.onclick=()=>{list.hidden=!list.hidden;help.textContent=(list.hidden?'Show':'Hide')+' step-by-step solution';
+ list.replaceChildren(...JSON.parse(bd.dataset.steps).map(t=>Object.assign(document.createElement('li'),{textContent:t})))};
+hide();help.hidden=true;
+btn.onclick=()=>{check();help.hidden=out.className!=='wrong'||!out.textContent;if(help.hidden)hide()};
+input.onkeydown=e=>{if(e.key==='Enter')btn.onclick()};input.oninput=()=>{out.textContent='';help.hidden=true;hide()};
+row.append(input,btn);bd.before(row,out,help,list);
+new MutationObserver(()=>{input.value='';out.textContent='';help.hidden=true;hide()}).observe(el('bq'),{childList:true});
+})();
+</script>
+<script>
+// Icons for the formula topic buttons
+document.querySelectorAll('.chips button').forEach(b=>{const t=b.textContent;b.dataset.icon=/line/i.test(t)?'📏':/quad/i.test(t)?'🎢':/expon|growth/i.test(t)?'🚀':/circle/i.test(t)?'⭕':/trig|triang/i.test(t)?'📐':/area|volume|geo|solid/i.test(t)?'📦':/data|stat|prob|average/i.test(t)?'📊':/percent|ratio|rate/i.test(t)?'💯':'✨'});
+</script>
+<script>
+// Answer boxes for the two hard question sections
+document.querySelectorAll('main section').forEach(sec=>{
+ if(!['Hard questions'].includes(sec.querySelector('h2').textContent))return;
+ sec.querySelectorAll('article').forEach(a=>{
+  const sol=a.querySelector('details'),b=sol?.querySelector('b');if(!b)return;
+  const key=b.textContent.replace('Answer: ','');
+  const row=document.createElement('div'),input=document.createElement('input'),btn=document.createElement('button'),out=document.createElement('p');
+  row.className='reply';input.placeholder='Write your answer';input.setAttribute('aria-label','Your answer');btn.textContent='Check';out.setAttribute('role','status');
+  const check=()=>{if(!input.value.trim())return;const ok=window.grade(input.value,key);out.textContent=ok?'✓ Correct!':'✗ Not yet. Try again, or open the solution below.';out.className=ok?'right':'wrong'};
+  btn.onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};input.oninput=()=>out.textContent='';
+  row.append(input,btn);sol.before(row,out);
+ });
+});
+</script>
+<script>
+// Answer boxes for Every question type
+(()=>{
+const norm=t=>t.toLowerCase().replace(/−/g,'-').replace(/\^2/g,'²').replace(/\s+/g,'');
+function ok(typed,key,grade){
+ const a=norm(typed),k=norm(key);
+ if(/^(yes|no)\b/i.test(key))return a.startsWith(/^yes/i.test(key)?'yes':'no');
+ if(key.includes('smaller'))return /small|decreas|less|down/.test(a);
+ if(key.startsWith('The mean'))return a.includes('mean')&&!a.includes('median');
+ if(/\(x|x²/.test(k)){const f=s=>(s.match(/\([^()]*\)/g)||[]).sort().join('');return a===k||(/^(\([^()]*\))+$/.test(k)&&/^(\([^()]*\))+$/.test(a)&&f(a)===f(k))}
+ if(k.includes('%to'))typed=typed.replace(/(\d%?)\s*[-−–]/g,'$1 to ');
+ return grade(typed,key);
+}
+if(typeof document==='undefined'){module.exports=ok;return}
+const sec=[...document.querySelectorAll('main section')].find(s=>s.querySelector('h2').textContent==='Every question type');
+sec.querySelectorAll('details').forEach(sol=>{
+ const key=sol.querySelector('p').textContent;
+ const row=document.createElement('div'),input=document.createElement('input'),btn=document.createElement('button'),out=document.createElement('p');
+ row.className='reply';input.placeholder='Write your answer';input.setAttribute('aria-label','Your answer');btn.textContent='Check';out.setAttribute('role','status');
+ const check=()=>{if(!input.value.trim())return;const good=ok(input.value,key,window.grade);out.textContent=good?'✓ Correct!':'✗ Not yet. Try again, or open the answer below.';out.className=good?'right':'wrong'};
+ btn.onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};input.oninput=()=>out.textContent='';
+ row.append(input,btn);sol.before(row,out);
+});
+})();
+</script>
+<script>
+// Answer boxes for the SAT formula examples and the video questions
+(()=>{
+const norm=t=>t.toLowerCase().replace(/−/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'');
+// number answers can be marked right or wrong; anything else is only compared as text
+function judge(typed,key,grade){
+ if(norm(typed)===norm(key))return true;
+ const core=key.split(/=|, so /).pop().replace(/\b(slope|value|other|vertex|center|radius|sum|product|parallel|perpendicular|and|or|at|[a-z](?= *$))\b/gi,'').replace(/−/g,'-');
+ if(!/\d/.test(core)||/[a-z√π^²³⁴⁵⁶±½]/i.test(core))return null;
+ const typedCore=typed.split('=').pop();
+ return grade(typedCore,core)||grade(typed,core);
+}
+if(typeof document==='undefined'){module.exports=judge;return}
+function add(before,key){
+ const row=document.createElement('div'),input=document.createElement('input'),btn=document.createElement('button'),out=document.createElement('p');
+ row.className='reply';input.placeholder='Write your answer';input.setAttribute('aria-label','Your answer');btn.textContent='Check';out.setAttribute('role','status');
+ const check=()=>{if(!input.value.trim())return;const r=judge(input.value,key,window.grade);
+  out.textContent=r?'✓ Correct!':r===false?'✗ Not yet. Try again, or open the solution below.':'Open the solution below to compare your answer.';out.className=r?'right':'wrong'};
+ btn.onclick=check;input.onkeydown=e=>{if(e.key==='Enter')check()};input.oninput=()=>out.textContent='';
+ row.append(input,btn);before.before(row,out);
+}
+document.querySelectorAll('#fx .fm div.easy, #fx .fm div.hard').forEach(box=>{
+ const last=box.lastElementChild,b=last.querySelector('b');if(!b||!last.textContent.startsWith('Answer:'))return;
+ // only add a box where the site can actually mark the answer
+ if(judge('999999',b.textContent,window.grade)===null)return;
+ const sol=document.createElement('details'),sum=document.createElement('summary');sum.textContent='Show solution';
+ sol.append(sum,...[...box.children].slice(1));box.append(sol);add(sol,b.textContent);
+});
+const list=document.getElementById('vlist');
+const videos=()=>list.querySelectorAll('article').forEach(a=>{
+ const sol=a.querySelector('details'),p=sol?.querySelector('p');
+ if(a.dataset.box||!p?.textContent.startsWith('Answer: '))return;
+ a.dataset.box=1;add(sol,p.textContent.slice(8));
+});
+new MutationObserver(videos).observe(list,{childList:true});videos();
+})();
+</script>
+</body>
+</html>
